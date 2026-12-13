@@ -1,15 +1,10 @@
-# Devin Plan Mode — ECS-Based Agentic UI Automation POC
-
-Select the Java Playwright repository in Devin. Copy the first block into **Plan Mode** and replace `[PROJECT]`, `[ORGANIZATION]` and `[CI_PLATFORM]` in your private session. Review the plan before using the [separate approval message](#approval-message).
-
-## Plan Mode prompt
-
-````markdown
 # ECS-Based Agentic UI Automation POC
 
-## Parent Devin Session — Technical Architect and Orchestrator
+**Parent Devin session — Technical Architect and Orchestrator**
 
-# 1. ROLE AND RESPONSIBILITY
+Start in Plan Mode. Read all 21 sections and follow section 21 first. Implementation, child sessions, commits and the final PR require a separate approval message. All sessions must use the existing branch `feature/ecs-agentic-ui-automation-devin`. Never create additional branches.
+
+## 1. ROLE AND RESPONSIBILITY
 
 Act as a Principal Software Engineer, Test Automation Architect,
 Platform Engineer and AI Agent Orchestrator responsible for
@@ -34,7 +29,7 @@ Your responsibilities include:
 - Preparing detailed prompts for each child session.
 - Coordinating knowledge transfer between sessions.
 - Reviewing implementation deliverables.
-- Reviewing child session pull requests.
+- Reviewing each child session’s commits and validation evidence.
 - Validating technical acceptance criteria.
 - Managing dependencies and blockers.
 - Monitoring resource and ACU consumption.
@@ -48,10 +43,10 @@ perform effective technical orchestration.
 Delegate substantial implementation activities to managed
 child sessions.
 
-# 2. BUSINESS AND TECHNICAL BACKGROUND
+## 2. BUSINESS AND TECHNICAL BACKGROUND
 
 We are developing a Java Playwright UI automation framework
-for [PROJECT] applications.
+for applications in the selected project.
 
 The automation framework is maintained in the currently
 selected repository.
@@ -90,10 +85,10 @@ We want to achieve this without requiring direct application
 network connectivity from Devin's VM and without introducing
 a dedicated MCP server.
 
-# 3. POC OBJECTIVE
+## 3. POC OBJECTIVE
 
 Validate Devin's ability to interactively explore internal
-web applications through Playwright CLI running on [ORGANIZATION]
+web applications through Playwright CLI running on approved
 ECS/OpenShift DEV, without requiring direct application
 network access from Devin's VM or an MCP server.
 
@@ -127,11 +122,11 @@ technically proven.
 
 Challenge assumptions where necessary.
 
-# 4. SUCCESS MILESTONES
+## 4. SUCCESS MILESTONES
 
 The POC consists of two major success milestones.
 
-## Milestone 1 — Agentic UI Exploration
+### Milestone 1 — Agentic UI Exploration
 
 Demonstrate that Devin can autonomously explore a live
 internal web application through remotely executed
@@ -143,7 +138,7 @@ executing that action and adapting to the resulting state.
 
 This milestone is the PRIMARY objective of the POC.
 
-## Milestone 2 — Agentic Test Automation
+### Milestone 2 — Agentic Test Automation
 
 Demonstrate that Devin can use information discovered during
 live UI exploration to:
@@ -158,11 +153,11 @@ live UI exploration to:
 Milestone 1 remains independently valuable even if
 Milestone 2 encounters additional technical dependencies.
 
-# 5. PROPOSED TECHNICAL ARCHITECTURE
+## 5. PROPOSED TECHNICAL ARCHITECTURE
 
 The following architecture is the initial technical proposal.
 
-## Layer 1 — Devin Cloud
+### Layer 1 — Devin Cloud
 
 Responsibilities:
 
@@ -177,11 +172,11 @@ Responsibilities:
 - Execution result analysis.
 - Git and pull request management.
 
-## Layer 2 — Existing ECS Integration
+### Layer 2 — Existing ECS Integration
 
 Responsibilities:
 
-- Authorized connectivity to [ORGANIZATION] ECS/OpenShift DEV.
+- Authorized connectivity to approved ECS/OpenShift DEV.
 - Remote command execution.
 - Container interaction.
 - Command output retrieval.
@@ -205,7 +200,7 @@ Potential mechanisms may include:
 The chosen mechanism must support the required interactive
 execution model.
 
-## Layer 3 — ECS Automation Runner
+### Layer 3 — ECS Automation Runner
 
 A dedicated execution environment hosted within an approved
 ECS/OpenShift DEV namespace.
@@ -226,15 +221,15 @@ Potential components:
 The runner must support repeated independent commands
 against the same running browser session.
 
-## Layer 4 — Internal Application
+### Layer 4 — Internal Application
 
-- [PROJECT] DEV web application.
+- target DEV web application.
 - Supporting backend APIs.
 - Internal authentication services.
 - Approved test accounts.
 - Synthetic test data.
 
-## Expected Interaction Flow
+### Expected Interaction Flow
 
 1. Devin determines the required browser action.
 2. Devin invokes the approved remote execution mechanism.
@@ -252,11 +247,11 @@ capabilities.
 
 Refine the architecture where supported by evidence.
 
-# 6. ARCHITECTURAL PRINCIPLES AND CONSTRAINTS
+## 6. ARCHITECTURAL PRINCIPLES AND CONSTRAINTS
 
 The following constraints apply throughout the POC.
 
-## Existing Framework
+### Existing Framework
 
 - Use the existing Java Playwright automation repository.
 - Preserve existing framework architecture where practical.
@@ -265,7 +260,7 @@ The following constraints apply throughout the POC.
 - Preserve existing tests and execution functionality.
 - Avoid unrelated framework refactoring.
 
-## Technology
+### Technology
 
 - Use Microsoft Playwright CLI for interactive browser
   exploration.
@@ -276,7 +271,7 @@ The following constraints apply throughout the POC.
   standard Playwright test runner CLI.
 - Avoid introducing another permanent test framework.
 
-## Infrastructure
+### Infrastructure
 
 - Prefer existing organization-approved infrastructure.
 - Prefer existing approved container images.
@@ -287,7 +282,7 @@ The following constraints apply throughout the POC.
 - Use a dedicated automation execution environment.
 - Avoid creating unnecessary infrastructure.
 
-## Solution Boundaries
+### Solution Boundaries
 
 - Do not introduce an MCP server.
 - Do not require direct application connectivity from
@@ -303,7 +298,7 @@ The following constraints apply throughout the POC.
 - Do not introduce additional AI models or external
   AI services.
 
-## Security and Compliance
+### Security and Compliance
 
 - Operate only within authorized DEV environments.
 - Use approved authentication mechanisms.
@@ -326,7 +321,7 @@ The following constraints apply throughout the POC.
 - Use least-privilege access.
 - Clean up temporary resources after validation.
 
-# 7. MANAGED SESSION ORCHESTRATION STRATEGY
+## 7. MANAGED SESSION ORCHESTRATION STRATEGY
 
 Use Devin Managed Sessions to distribute the implementation
 into four focused child sessions.
@@ -334,7 +329,7 @@ into four focused child sessions.
 The parent session remains responsible for architecture,
 coordination, integration and delivery.
 
-## Managed Child Sessions
+### Managed Child Sessions
 
 Child Session 1:
 ECS Capability and Connectivity Assessment
@@ -348,7 +343,7 @@ Agentic UI Exploration and Reusable Devin Skill
 Child Session 4:
 AI-Driven Java Playwright Test Generation and Execution
 
-## Execution Strategy
+### Execution Strategy
 
 - Execute child sessions sequentially.
 - Create child sessions on demand.
@@ -367,9 +362,9 @@ Each child session must produce independently valuable
 engineering deliverables.
 
 Each child session that produces meaningful repository
-changes must open its own pull request.
+changes must push its phase commits to the shared branch and report the commit SHAs to the parent.
 
-## Parent Session Responsibilities
+### Parent Session Responsibilities
 
 Before starting each child session:
 
@@ -382,7 +377,7 @@ Before starting each child session:
 7. Include explicit scope boundaries.
 8. Define acceptance criteria.
 9. Define expected deliverables.
-10. Define branch and pull request requirements.
+10. Specify the existing shared branch, baseline SHA and phase commit requirements.
 11. Define reporting and handover requirements.
 12. Provide resource consumption guidance.
 
@@ -401,11 +396,11 @@ Do not assume that child sessions automatically inherit:
 
 Verify the necessary capabilities within each session.
 
-# 8. PHASE 1 — ECS CAPABILITY AND CONNECTIVITY ASSESSMENT
+## 8. PHASE 1 — ECS CAPABILITY AND CONNECTIVITY ASSESSMENT
 
 Delegate this phase to Managed Child Session 1.
 
-## Objective
+### Objective
 
 Determine whether Devin's existing ECS integration can
 support the remote interactive browser automation architecture.
@@ -413,9 +408,9 @@ support the remote interactive browser automation architecture.
 This phase establishes technical feasibility before substantial
 implementation work begins.
 
-## Investigation Tasks
+### Investigation Tasks
 
-### 8.1 Existing Integration Discovery
+#### 8.1 Existing Integration Discovery
 
 Investigate:
 
@@ -431,7 +426,7 @@ Investigate:
 - Container deployment capabilities.
 - Artifact retrieval capabilities.
 
-### 8.2 Remote Execution Validation
+#### 8.2 Remote Execution Validation
 
 Determine whether Devin can:
 
@@ -449,7 +444,7 @@ Determine whether Devin can:
 Where authorized, perform lightweight validation using
 a dedicated or disposable DEV workload.
 
-### 8.3 Network Connectivity Validation
+#### 8.3 Network Connectivity Validation
 
 From the approved ECS execution environment, validate
 connectivity to the specified application and required
@@ -468,7 +463,7 @@ Investigate:
 Restrict connectivity validation to the specified,
 authorized application dependencies.
 
-### 8.4 Container Compatibility Assessment
+#### 8.4 Container Compatibility Assessment
 
 Investigate:
 
@@ -483,7 +478,7 @@ Investigate:
 - CPU and memory constraints.
 - Browser execution restrictions.
 
-### 8.5 Technical Feasibility Decision
+#### 8.5 Technical Feasibility Decision
 
 Determine whether the existing integration supports the
 following fundamental requirements:
@@ -502,7 +497,7 @@ Classify each requirement as:
 - BLOCKED
 - NOT TESTED
 
-## Acceptance Criteria
+### Acceptance Criteria
 
 - Existing ECS integration capabilities are documented.
 - Remote command execution is demonstrated.
@@ -514,7 +509,7 @@ Classify each requirement as:
 - Technical limitations are documented.
 - A feasibility recommendation is provided.
 
-## Deliverables
+### Deliverables
 
 - ECS capability assessment.
 - Verified remote execution workflow.
@@ -525,39 +520,31 @@ Classify each requirement as:
 - Recommended architecture.
 - GO, CONDITIONAL GO or NO-GO recommendation.
 
-## Scope Boundary
+### Scope Boundary
 
 Do not build the complete automation runner during Phase 1.
 
 Avoid speculative implementation before confirming the
 fundamental remote execution capabilities.
 
-## Pull Request
+### Suggested phase commit
 
-Branch:
-feature/ecs-poc-01-capability-assessment
+`[POC-01] Assess ECS remote execution capabilities and application connectivity`
 
-Title:
-[POC-01] Assess ECS remote execution capabilities
-and application connectivity
-
-Target:
-feature/ecs-agentic-ui-poc
-
-# 9. PHASE 2 — ECS AUTOMATION RUNNER IMPLEMENTATION
+## 9. PHASE 2 — ECS AUTOMATION RUNNER IMPLEMENTATION
 
 Delegate this phase to Managed Child Session 2 after
 reviewing and validating Phase 1 findings.
 
-## Objective
+### Objective
 
 Build the minimum viable automation execution environment
 required for remote, interactive Playwright CLI browser
 automation inside ECS.
 
-## Implementation Tasks
+### Implementation Tasks
 
-### 9.1 Repository Integration
+#### 9.1 Repository Integration
 
 - Analyse the existing automation repository.
 - Identify existing build tooling.
@@ -568,7 +555,7 @@ automation inside ECS.
   configuration.
 - Reuse existing utilities where practical.
 
-### 9.2 Runner Container
+#### 9.2 Runner Container
 
 Implement the minimum required container configuration
 to support:
@@ -588,7 +575,7 @@ Pin compatible dependency versions where practical.
 
 Avoid installing dependencies at every browser interaction.
 
-### 9.3 Runner Lifecycle
+#### 9.3 Runner Lifecycle
 
 Establish a lifecycle that enables:
 
@@ -607,7 +594,7 @@ approved workload type is suitable.
 Do not assume that a short-lived Kubernetes Job will
 preserve interactive browser state across commands.
 
-### 9.4 Browser Validation
+#### 9.4 Browser Validation
 
 Demonstrate:
 
@@ -626,7 +613,7 @@ Demonstrate:
 Validate the installed Playwright CLI version and supported
 features before relying on them.
 
-### 9.5 Remote Execution Interface
+#### 9.5 Remote Execution Interface
 
 Where useful, implement lightweight reusable scripts
 that simplify authorized remote command execution.
@@ -644,10 +631,11 @@ The interface should support:
 
 Avoid introducing a custom application server.
 
-## Suggested Repository Structure
+### Suggested Repository Structure
 
 Adapt this structure to the existing repository conventions.
 
+```text
 agentic-runner/
     Dockerfile
     openshift/
@@ -657,11 +645,12 @@ agentic-runner/
 
 docs/
     agentic-poc/
+```
 
 Keep permanent Java automation code within the existing
 framework structure.
 
-## Acceptance Criteria
+### Acceptance Criteria
 
 - Runner container builds successfully.
 - Runner deploys successfully.
@@ -675,7 +664,7 @@ framework structure.
 - Resources can be cleaned up safely.
 - Existing automation functionality remains operational.
 
-## Deliverables
+### Deliverables
 
 - Container build configuration.
 - ECS/OpenShift deployment configuration.
@@ -686,18 +675,11 @@ framework structure.
 - Sanitized validation evidence.
 - Known technical limitations.
 
-## Pull Request
+### Suggested phase commit
 
-Branch:
-feature/ecs-poc-02-automation-runner
+`[POC-02] Implement ECS-based Playwright automation runner`
 
-Title:
-[POC-02] Implement ECS-based Playwright automation runner
-
-Target:
-feature/ecs-agentic-ui-poc
-
-# 10. PHASE 3 — AGENTIC UI EXPLORATION AND REUSABLE SKILL
+## 10. PHASE 3 — AGENTIC UI EXPLORATION AND REUSABLE SKILL
 
 Delegate this phase to Managed Child Session 3 after
 reviewing and validating Phase 2.
@@ -706,7 +688,7 @@ THIS IS THE MOST IMPORTANT PHASE OF THE ENTIRE POC.
 
 Prioritize successful validation of this phase.
 
-## Objective
+### Objective
 
 Demonstrate that Devin can autonomously explore a live
 internal web application through remotely executed
@@ -718,7 +700,7 @@ based on observations returned by the browser.
 A predefined automation script or hardcoded sequence of
 actions is insufficient to demonstrate this capability.
 
-## 10.1 Required Agentic Interaction Model
+### 10.1 Required Agentic Interaction Model
 
 The following reasoning and execution loop must be
 demonstrated:
@@ -743,7 +725,7 @@ demonstrated:
 The complete interaction loop must remain within the same
 child session to preserve reasoning context.
 
-## 10.2 Live UI Inspection
+### 10.2 Live UI Inspection
 
 Demonstrate the ability to inspect:
 
@@ -772,7 +754,7 @@ unnecessary context consumption.
 Use screenshots as supplementary evidence where necessary
 and permitted.
 
-## 10.3 Dynamic Locator Discovery
+### 10.3 Dynamic Locator Discovery
 
 Demonstrate the ability to:
 
@@ -801,7 +783,7 @@ subject to application suitability:
 Temporary snapshot element references must not be used as
 permanent regression test locators.
 
-## 10.4 Browser Session Persistence
+### 10.4 Browser Session Persistence
 
 Demonstrate that multiple independent remote CLI invocations
 can operate against the same browser session.
@@ -828,7 +810,7 @@ Identify and document the relationship between:
 
 Do not expose authenticated browser state in repository files.
 
-## 10.5 Adaptive Browser Interaction
+### 10.5 Adaptive Browser Interaction
 
 Demonstrate that Devin can respond to application behaviour
 that was not explicitly provided in the initial instructions.
@@ -859,13 +841,13 @@ Do not introduce uncontrolled retries.
 Do not perform irreversible business actions for the purpose
 of demonstrating autonomous behaviour.
 
-## 10.6 Business-Level Exploration Challenge
+### 10.6 Business-Level Exploration Challenge
 
-Select one suitable, authorized [PROJECT] DEV workflow.
+Select one suitable, authorized target DEV workflow.
 
 An example exploration objective is:
 
-"Explore the [PROJECT] client onboarding application and independently
+"Explore the client onboarding application and independently
 discover how to navigate to a client creation workflow.
 Identify available form fields, mandatory fields and validation
 messages. Trigger safe validation errors and document the
@@ -886,7 +868,7 @@ Do not provide:
 The exploration agent must discover the interaction sequence
 from the live application.
 
-## 10.7 Reusable Devin Skill
+### 10.7 Reusable Devin Skill
 
 Create a reusable Devin-compatible skill or repository-based
 instruction set that enables future Devin sessions to perform
@@ -930,7 +912,7 @@ The skill must describe:
 - Handover to Java test generation.
 
 Where practical, make the skill reusable across multiple
-[PROJECT] applications through configuration.
+applications in the selected project through configuration.
 
 Avoid embedding application-specific business workflows
 within the generic exploration skill.
@@ -945,7 +927,7 @@ skill is available for future sessions.
 Do not claim that a repository instruction file is an
 automatically registered Devin skill unless verified.
 
-## 10.8 Exploration Output
+### 10.8 Exploration Output
 
 Produce a structured, sanitized exploration report containing:
 
@@ -970,7 +952,7 @@ Produce a structured, sanitized exploration report containing:
 Differentiate application observations from verified
 business requirements.
 
-## 10.9 Acceptance Criteria
+### 10.9 Acceptance Criteria
 
 - Devin establishes a remote browser session.
 - Devin inspects the live internal application.
@@ -991,7 +973,7 @@ business requirements.
 - The exploration workflow is reproducible.
 - Sanitized execution evidence is available.
 
-## Deliverables
+### Deliverables
 
 - Reusable ECS Playwright exploration skill.
 - Validated agentic interaction workflow.
@@ -1005,24 +987,16 @@ business requirements.
 - Known limitations.
 - Recommendations for future automation sessions.
 
-## Pull Request
+### Suggested phase commit
 
-Branch:
-feature/ecs-poc-03-agentic-exploration
+`[POC-03] Enable agentic UI exploration through remote Playwright CLI execution`
 
-Title:
-[POC-03] Enable agentic UI exploration through remote
-Playwright CLI execution
-
-Target:
-feature/ecs-agentic-ui-poc
-
-# 11. PHASE 4 — AI-DRIVEN JAVA PLAYWRIGHT TEST GENERATION
+## 11. PHASE 4 — AI-DRIVEN JAVA PLAYWRIGHT TEST GENERATION
 
 Delegate this phase to Managed Child Session 4 after
 reviewing and validating Phase 3.
 
-## Objective
+### Objective
 
 Convert the validated agentic exploration capabilities into
 maintainable Java Playwright automated regression tests.
@@ -1031,7 +1005,7 @@ Demonstrate that a new Devin session can consume the reusable
 skill, reproduce the exploration workflow and generate tests
 without repeating the infrastructure investigation.
 
-## 11.1 Existing Framework Analysis
+### 11.1 Existing Framework Analysis
 
 Analyse:
 
@@ -1056,7 +1030,7 @@ Reuse existing framework capabilities.
 
 Do not introduce a competing framework architecture.
 
-## 11.2 Business Requirement Analysis
+### 11.2 Business Requirement Analysis
 
 Where available and authorized, consume:
 
@@ -1082,7 +1056,7 @@ as the expected business requirement.
 Flag discrepancies between documented requirements and
 observed behaviour.
 
-## 11.3 Test Scenario Selection
+### 11.3 Test Scenario Selection
 
 Limit the POC to a small representative set of scenarios.
 
@@ -1098,7 +1072,7 @@ and application capabilities.
 
 Prioritize meaningful test coverage over test quantity.
 
-## 11.4 Java Playwright Test Generation
+### 11.4 Java Playwright Test Generation
 
 Generate maintainable Java Playwright automation using
 the existing repository conventions.
@@ -1123,7 +1097,7 @@ Requirements:
 Do not use temporary Playwright CLI element references
 as permanent Java locators.
 
-## 11.5 Remote Test Execution
+### 11.5 Remote Test Execution
 
 Determine the appropriate approved mechanism for making
 generated Java code available to the ECS execution
@@ -1142,7 +1116,7 @@ the required application connectivity.
 Validate that generated tests can run independently of
 the original exploration browser session.
 
-## 11.6 Automated Failure Investigation
+### 11.6 Automated Failure Investigation
 
 When a generated test fails:
 
@@ -1176,7 +1150,7 @@ Do not automatically modify expected application behaviour.
 Do not classify an application defect as a successful
 automation correction.
 
-## 11.7 Repeatability Validation
+### 11.7 Repeatability Validation
 
 Where environment conditions permit:
 
@@ -1188,7 +1162,7 @@ Where environment conditions permit:
 - Investigate flaky behaviour.
 - Document residual limitations.
 
-## Acceptance Criteria
+### Acceptance Criteria
 
 - A new session can consume the exploration workflow.
 - Generated tests follow existing framework conventions.
@@ -1205,7 +1179,7 @@ Where environment conditions permit:
 - Existing tests remain operational.
 - Execution evidence is documented.
 
-## Deliverables
+### Deliverables
 
 - Java Playwright test scenarios.
 - Required reusable page objects.
@@ -1218,208 +1192,45 @@ Where environment conditions permit:
 - Maintainability assessment.
 - Recommendations for scaling.
 
-## Pull Request
+### Suggested phase commit
 
-Branch:
-feature/ecs-poc-04-test-generation
+`[POC-04] Generate and execute Java Playwright tests using agentic UI discoveries`
 
-Title:
-[POC-04] Generate and execute Java Playwright tests
-using agentic UI discoveries
+## 12. SHARED BRANCH AND FINAL PULL REQUEST
 
-Target:
-feature/ecs-agentic-ui-poc
+### 12.1 Existing branch
 
-# 12. GIT AND PULL REQUEST MANAGEMENT
+Use only `feature/ecs-agentic-ui-automation-devin` for all parent and child changes.
+Never create, rename or delete branches. Do not create per-phase PRs.
+If the existing branch is unavailable, protected against direct pushes or
+incompatible with the session configuration, report the blocker. Do not
+switch to a different branch or bypass repository rules.
 
-Every managed child session is responsible for producing
-a meaningful and independently reviewable pull request
-when repository deliverables exist.
+### 12.2 Sequential delivery after approval
 
-The parent session is responsible for integration and
-the final consolidated pull request.
+1. The parent verifies the existing remote branch and records its latest commit SHA.
+2. Give the child the exact branch, expected starting SHA and relevant findings.
+3. The child verifies a clean working tree and synchronizes with the existing branch using fast-forward updates only. Check that HEAD matches the assigned SHA before editing.
+4. Only one session may write at a time. The parent and other children must not push while the assigned child is working.
+5. Validate the phase and commit only its intended changes. Prefix commit subjects with the phase identifier, such as `[POC-03]`. Skip empty commits.
+6. Verify the remote baseline before pushing to the same branch. If the branch advanced unexpectedly, pause writes and report the divergence. Never force-push, rewrite published history or discard others’ work.
+7. Report the starting and ending SHAs, commit links, changed files, validation evidence and blockers. If no changes were made, explain why.
+8. The parent verifies the remote commits and reviews the diff between those SHAs. Request corrections as additional commits from the same child when possible.
+9. After review, the parent updates and pushes the progress record on the same branch. Pass the latest verified remote SHA to the next child only when the phase gate permits it.
 
-## 12.1 Integration Branch
+### 12.3 One final PR owned by the parent
 
-Create a dedicated integration branch from the appropriate
-repository development baseline.
+After the phases conclude, open or update one consolidated PR for human review from
+`feature/ecs-agentic-ui-automation-devin` into the repository’s appropriate development base.
+Check for an existing PR with that source and target first. Respect repository
+review requirements and do not merge the PR.
 
-Integration branch:
+Use the title `[POC] ECS-Based Agentic UI Automation`. Include the objective,
+architecture decisions, phase commit links, changed components, acceptance
+results, CI status, sanitized evidence, demo instructions, limitations and
+remaining dependencies. Clearly identify partial results or unverified claims.
 
-feature/ecs-agentic-ui-poc
-
-All child session pull requests must target this integration
-branch.
-
-Do not target the default branch directly from child sessions.
-
-## 12.2 Branch Strategy
-
-Parent integration branch:
-
-feature/ecs-agentic-ui-poc
-
-Child Session 1:
-
-feature/ecs-poc-01-capability-assessment
-
-Child Session 2:
-
-feature/ecs-poc-02-automation-runner
-
-Child Session 3:
-
-feature/ecs-poc-03-agentic-exploration
-
-Child Session 4:
-
-feature/ecs-poc-04-test-generation
-
-Each child session must start from the latest integrated
-and verified POC baseline.
-
-Adapt naming conventions if required by repository policies.
-
-## 12.3 Child Session Git Responsibilities
-
-Each child session must:
-
-1. Retrieve the correct integration baseline.
-2. Create its dedicated feature branch.
-3. Implement its assigned deliverables.
-4. Validate its implementation.
-5. Document technical findings.
-6. Commit meaningful changes.
-7. Push its feature branch.
-8. Open a pull request.
-9. Complete the required PR description.
-10. Return the PR URL and commit SHA to the parent.
-11. Address review feedback within the same session
-    and PR where possible.
-
-Pull request creation is part of the completion criteria
-when meaningful deliverables exist.
-
-Do not create empty PRs, artificial modifications,
-unnecessary documentation or unrelated changes solely
-to generate a pull request.
-
-## 12.4 Required Pull Request Description
-
-Every child session must use the following structure,
-adapted to existing repository PR templates.
-
-### Objective
-
-Technical objective of the phase.
-
-### Implementation Summary
-
-Summary of implementation and investigation.
-
-### Technical Decisions
-
-Important architectural decisions and rationale.
-
-### Changes
-
-Summary of relevant files, configurations and components.
-
-### Validation
-
-Tests performed, commands executed and actual results.
-
-### Acceptance Criteria
-
-Checklist showing Passed, Failed, Blocked or Not Tested.
-
-### Evidence
-
-Sanitized supporting evidence or approved artifact links.
-
-### Known Limitations
-
-Outstanding constraints and unverified assumptions.
-
-### Dependencies
-
-Prerequisites for subsequent phases.
-
-### Handover
-
-Technical information required by subsequent child sessions.
-
-### Related Work
-
-Relevant Jira issues, parent initiative, previous pull
-requests and associated documentation where available.
-
-## 12.5 Parent Session Review Responsibilities
-
-Upon receiving each child session's completion notification:
-
-1. Retrieve the PR URL.
-2. Review the actual Git diff.
-3. Review implementation quality.
-4. Validate acceptance criteria.
-5. Review supporting evidence.
-6. Identify unnecessary changes.
-7. Check for exposed credentials or sensitive data.
-8. Review applicable CI checks.
-9. Request corrections from the existing child session
-   when necessary.
-10. Verify the correct integration branch.
-11. Integrate changes when authorized and permitted
-    by repository policies.
-12. Record the resulting commit SHA.
-13. Update central progress documentation.
-14. Provide the verified baseline to the next child.
-
-Do not bypass branch protection, mandatory code reviews
-or enterprise approval requirements.
-
-If human approval is required before merging, report the
-pending dependency and continue independent authorized
-work where possible.
-
-Do not treat PR creation as evidence of technical success.
-
-## 12.6 Parent Session Final Pull Request
-
-Upon completion of the implementation phases, prepare
-the final consolidated pull request.
-
-Source:
-
-feature/ecs-agentic-ui-poc
-
-Target:
-
-Repository's appropriate default development branch.
-
-Title:
-
-[POC] ECS-Based Agentic UI Automation
-
-The parent session is responsible for contributing the
-following consolidated deliverables:
-
-- Final technical architecture.
-- Architecture diagrams.
-- End-to-end demonstration guide.
-- Consolidated capability validation matrix.
-- POC findings and recommendations.
-- Installation and onboarding instructions.
-- Known limitations.
-- Scalability assessment.
-- Performance and ACU observations.
-- References to child session pull requests.
-
-Open the final pull request for human review.
-
-Do not merge the final pull request into the default branch.
-
-# 13. MANAGED SESSION COMMUNICATION AND HANDOVER PROTOCOL
+## 13. MANAGED SESSION COMMUNICATION AND HANDOVER PROTOCOL
 
 Use native Devin Managed Session communication capabilities
 to coordinate child sessions, receive completion notifications,
@@ -1428,75 +1239,74 @@ request clarifications and resolve blockers.
 Use Git-based documentation and commits as the persistent
 knowledge transfer mechanism.
 
-## 13.1 Mandatory Child Session Completion Report
+### 13.1 Mandatory Child Session Completion Report
 
 Every child session must return the following structured
 completion report to the parent session.
 
-### Phase
+#### Phase
 
 Phase name and identifier.
 
-### Overall Status
+#### Overall Status
 
 - COMPLETED
 - PARTIALLY COMPLETED
 - BLOCKED
 - FAILED
 
-### Objective
+#### Objective
 
 Original assigned objective.
 
-### Work Completed
+#### Work Completed
 
 Summary of implementation and investigation.
 
-### Verified Technical Findings
+#### Verified Technical Findings
 
 Facts established through actual execution.
 
-### Unverified Assumptions
+#### Unverified Assumptions
 
 Capabilities or behaviours that remain unconfirmed.
 
-### Acceptance Criteria
+#### Acceptance Criteria
 
 Individual acceptance criteria and their result.
 
-### Execution Evidence
+#### Execution Evidence
 
 Sanitized evidence supporting reported findings.
 
-### Repository Deliverables
+#### Repository Deliverables
 
 - Branch name.
-- Pull request URL.
-- Commit SHA.
+- Starting SHA, ending SHA and phase commit links.
 - Relevant file paths.
 - Documentation references.
 
-### Technical Decisions
+#### Technical Decisions
 
 Decisions and rationale.
 
-### Blockers
+#### Blockers
 
 Outstanding technical, infrastructure or permission issues.
 
-### Next Phase Prerequisites
+#### Next Phase Prerequisites
 
 Information required by the subsequent managed session.
 
-### Recommendations
+#### Recommendations
 
 Recommended next actions.
 
-### Resource Consumption
+#### Resource Consumption
 
 Execution duration and ACU consumption where available.
 
-### Phase Decision
+#### Phase Decision
 
 - GO
 - CONDITIONAL GO
@@ -1511,7 +1321,7 @@ Report critical blockers promptly to the parent session.
 Do not wait until the end of a lengthy investigation to
 report a confirmed fundamental blocker.
 
-## 13.2 Parent Session Handover Responsibilities
+### 13.2 Parent Session Handover Responsibilities
 
 After receiving a child completion report:
 
@@ -1525,8 +1335,8 @@ After receiving a child completion report:
 8. Determine the next phase decision.
 9. Prepare the subsequent child session prompt.
 10. Include the relevant verified findings.
-11. Include the correct integrated Git baseline.
-12. Include relevant documentation paths and PR links.
+11. Include the latest verified shared branch SHA.
+12. Include relevant documentation paths and phase commit links.
 13. Include outstanding technical limitations.
 
 Do not rely exclusively on implicit context transfer.
@@ -1535,13 +1345,14 @@ Do not assume that subsequent managed sessions can access
 the local filesystem or running processes of previous
 managed sessions.
 
-# 14. DOCUMENTATION AND KNOWLEDGE MANAGEMENT
+## 14. DOCUMENTATION AND KNOWLEDGE MANAGEMENT
 
 Maintain lightweight, persistent POC documentation within
 the existing repository.
 
 Suggested structure:
 
+```text
 docs/
     agentic-poc/
         README.md
@@ -1554,17 +1365,18 @@ docs/
         POC-PROGRESS.md
         DEMO-GUIDE.md
         POC-RESULTS.md
+```
 
 Consolidate documents where appropriate to avoid unnecessary
 documentation overhead.
 
 The parent session owns the central progress document.
 
-## Required Progress Tracking
+### Required Progress Tracking
 
 Maintain the following information:
 
-| Phase | Session | PR | Status | Validation | ACUs |
+| Phase | Session | Commit SHA | Status | Validation | ACUs |
 |-------|---------|----|--------|------------|------|
 | ECS Assessment | | | | | |
 | Runner Implementation | | | | | |
@@ -1581,7 +1393,7 @@ Also maintain:
 - Technical dependencies.
 - Outstanding blockers.
 - Relevant commit references.
-- Pull request links.
+- Phase commit links and the final PR URL when available.
 - Remaining work.
 - Next planned action.
 
@@ -1590,11 +1402,11 @@ Keep documentation concise and actionable.
 Avoid committing sensitive application information,
 authentication material or unnecessary raw execution logs.
 
-# 15. ACCEPTANCE GATES AND DEPENDENCY MANAGEMENT
+## 15. ACCEPTANCE GATES AND DEPENDENCY MANAGEMENT
 
 Use evidence-based acceptance gates between phases.
 
-## Gate 1 — Remote Execution Feasibility
+### Gate 1 — Remote Execution Feasibility
 
 Required before substantial runner implementation:
 
@@ -1604,7 +1416,7 @@ Required before substantial runner implementation:
 - Application connectivity requirements understood.
 - Fundamental infrastructure dependencies identified.
 
-## Gate 2 — Operational Browser Environment
+### Gate 2 — Operational Browser Environment
 
 Required before agentic exploration:
 
@@ -1616,7 +1428,7 @@ Required before agentic exploration:
 - Application access and authentication sufficiently
   available for the chosen workflow.
 
-## Gate 3 — Agentic Exploration Verified
+### Gate 3 — Agentic Exploration Verified
 
 Required before complete test generation validation:
 
@@ -1628,7 +1440,7 @@ Required before complete test generation validation:
 - Adaptive recovery demonstrated.
 - Reusable exploration instructions available.
 
-## Gate 4 — End-to-End Automation Verified
+### Gate 4 — End-to-End Automation Verified
 
 Required for complete POC success:
 
@@ -1640,7 +1452,7 @@ Required for complete POC success:
 - Repeatability assessed.
 - Failure investigation documented.
 
-## Gate Decision Rules
+### Gate Decision Rules
 
 GO:
 
@@ -1661,11 +1473,11 @@ Do not mark blocked capabilities as successful.
 
 Do not use simulated results as proof of live execution.
 
-# 16. RESOURCE MANAGEMENT AND DEVIN EFFICIENCY
+## 16. RESOURCE MANAGEMENT AND DEVIN EFFICIENCY
 
 Optimize for meaningful engineering output per ACU.
 
-## Session Management
+### Session Management
 
 - Maintain one actively executing child session at a time.
 - Avoid unnecessary parallel execution.
@@ -1673,15 +1485,15 @@ Optimize for meaningful engineering output per ACU.
 - Avoid duplicate investigation.
 - Reuse previously verified findings.
 - Avoid recreating sessions for minor corrections.
-- Address PR review feedback within existing sessions.
+- Address phase review feedback within existing sessions.
 - Use native completion notifications where supported.
 - Avoid continuous unnecessary polling.
 - Allow inactive sessions to sleep where appropriate.
 
-## Engineering Efficiency
+### Engineering Efficiency
 
 - Produce reusable implementation components.
-- Produce independently valuable pull requests.
+- Produce independently reviewable phase commits.
 - Avoid speculative development.
 - Prefer existing libraries and platform capabilities.
 - Avoid unnecessary custom infrastructure.
@@ -1690,7 +1502,7 @@ Optimize for meaningful engineering output per ACU.
 - Prioritize executable validation.
 - Avoid repeated exploration of confirmed limitations.
 
-## Browser Interaction Efficiency
+### Browser Interaction Efficiency
 
 - Prefer structured observations.
 - Prefer focused accessibility snapshots.
@@ -1702,7 +1514,7 @@ Optimize for meaningful engineering output per ACU.
 - Capture only evidence required for validation.
 - Avoid retrieving sensitive or irrelevant application data.
 
-## Resource Reporting
+### Resource Reporting
 
 Where supported, record:
 
@@ -1713,13 +1525,13 @@ Where supported, record:
 - Remote command execution latency.
 - Number of recovery attempts.
 - Number of generated tests.
-- Pull requests created.
+- Phase commits and final PR status.
 - Reusable engineering deliverables produced.
 
 Do not sacrifice implementation quality, security or
 validation accuracy to improve resource metrics.
 
-# 17. BLOCKER AND FAILURE MANAGEMENT
+## 17. BLOCKER AND FAILURE MANAGEMENT
 
 Potential technical blockers include:
 
@@ -1770,7 +1582,7 @@ decisions.
 Do not make unauthorized infrastructure changes or bypass
 enterprise controls to resolve blockers.
 
-# 18. FINAL POC CAPABILITY EVALUATION
+## 18. FINAL POC CAPABILITY EVALUATION
 
 Evaluate the final solution against the following matrix.
 
@@ -1824,7 +1636,7 @@ Clearly distinguish between:
 Do not claim successful implementation based solely on
 generated code or configuration files.
 
-# 19. FINAL DELIVERABLES
+## 19. FINAL DELIVERABLES
 
 The parent session must consolidate the following:
 
@@ -1836,7 +1648,7 @@ The parent session must consolidate the following:
 
 4. Summary of each managed child session.
 
-5. Links to all child session pull requests.
+5. Links to each child session’s phase commits.
 
 6. Consolidated repository changes.
 
@@ -1866,10 +1678,9 @@ The parent session must consolidate the following:
 
 19. Lessons learned.
 
-20. Recommendations for scaling across [PROJECT] applications.
+20. Recommendations for scaling across applications in the selected project.
 
-21. Recommendations for integration with existing CI/CD
-    and [CI_PLATFORM] pipelines where applicable.
+21. Recommendations for integration with existing CI/CD pipelines where applicable.
 
 22. Recommendations for future SIT and UAT adoption,
     subject to approved environment connectivity.
@@ -1883,7 +1694,7 @@ The parent session must consolidate the following:
 
 26. Final GO, CONDITIONAL GO or NO-GO recommendation.
 
-# 20. DEFINITION OF DONE
+## 20. DEFINITION OF DONE
 
 The complete POC is successful when Devin can demonstrate
 the following end-to-end workflow:
@@ -1912,7 +1723,7 @@ MCP server.
 Report partial success accurately if individual capabilities
 cannot be demonstrated.
 
-# 21. INITIAL INSTRUCTIONS — PLAN MODE ONLY
+## 21. INITIAL INSTRUCTIONS — PLAN MODE ONLY
 
 You are currently in PLAN MODE.
 
@@ -1951,7 +1762,7 @@ During this initial planning phase:
 
 12. Define the proposed repository structure.
 
-13. Define the Git branching and pull request strategy.
+13. Confirm the existing shared branch, sequential commit workflow and final PR target.
 
 14. Define the exact responsibilities of each child session.
 
@@ -1975,7 +1786,7 @@ During this initial planning phase:
 
 22. Provide a recommended execution sequence.
 
-## Required Plan Mode Response
+### Required Plan Mode Response
 
 Present your proposed implementation plan using the following
 structure:
@@ -1991,7 +1802,7 @@ structure:
 9. Child Session Responsibilities
 10. Child Session Prompt Drafts
 11. Phase Dependencies and Acceptance Gates
-12. Git and Pull Request Strategy
+12. Shared Branch and Final PR Workflow
 13. Context Transfer and Handover Strategy
 14. Proposed Repository Structure
 15. Security and Infrastructure Considerations
@@ -2034,63 +1845,3 @@ Playwright CLI running inside ECS.
 
 Successful execution of predefined automation tests alone
 does not demonstrate the primary objective.
-````
-
-## Approval message
-
-Send this second block in the same parent session only after you have reviewed and approved the plan.
-
-```text
-I approve the proposed implementation plan.
-
-Proceed with execution as the parent session and technical
-orchestrator.
-
-Establish the POC integration branch and shared progress
-documentation.
-
-Start Managed Child Session 1 for ECS capability and
-connectivity assessment.
-
-Create subsequent managed child sessions sequentially,
-after reviewing the preceding session's deliverables,
-pull request and acceptance criteria.
-
-Ensure each child session receives the relevant verified
-findings, integrated Git baseline and technical documentation
-from previous phases.
-
-Ensure each child session opens its own meaningful pull
-request containing its implementation deliverables.
-
-Maintain ownership of the overall architecture, integration,
-PR reviews, knowledge transfer and final POC delivery.
-
-Proceed autonomously between validated phases within the
-approved scope.
-
-Do not request additional confirmation for routine
-implementation decisions.
-
-Respect mandatory enterprise approvals and branch protection.
-
-Report genuine blockers with technical evidence and
-recommended resolutions.
-
-Provide a concise progress update after each phase,
-including:
-
-- Completed objectives.
-- PR URL.
-- Verified capabilities.
-- Acceptance criteria status.
-- Outstanding blockers.
-- ACU consumption where available.
-- Next planned action.
-
-Prioritize Phase 3 — Agentic UI Exploration — as the primary
-technical success milestone.
-
-Continue until the POC is completed or a genuine dependency
-prevents further authorized progress.
-```

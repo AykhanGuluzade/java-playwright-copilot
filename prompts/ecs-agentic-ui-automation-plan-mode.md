@@ -2,9 +2,8 @@
 
 ## Setup
 
-1. Copy only the first code block from the [full POC prompt](./ecs-agentic-ui-automation-poc.md) into `docs/agentic-poc/POC-SPECIFICATION.md` in the target automation repository. Leave the approval message out.
-2. Replace the project, organization and CI platform placeholders in the private copy. Align the integration branch in the specification with the feature branch you will select in Devin.
-3. Commit and push the specification to that branch. Select the repository and branch in Devin, then paste only the first block below into Plan Mode.
+1. Place the entire [POC specification](./ecs-agentic-ui-automation-poc.md) at `docs/agentic-poc/POC-SPECIFICATION.md` on the existing `feature/ecs-agentic-ui-automation-devin` branch in the target automation repository.
+2. Select that repository and branch in Devin. Paste only the Plan Mode block below.
 
 ## Plan Mode prompt
 
@@ -37,15 +36,15 @@ Key requirements:
 - No direct application connectivity from Devin's VM.
 - Preserve the existing automation framework.
 - Use four sequential managed child sessions.
-- Each child session must produce its own meaningful PR.
+- Each child hands back phase commit SHAs and evidence.
 - Maintain persistent knowledge transfer through Git.
 - Optimize ACU consumption.
 
 The primary success milestone is Phase 3:
 Agentic UI Exploration and Reusable Devin Skill.
 
-Use the currently selected feature branch as the POC
-integration branch.
+Use only the existing branch feature/ecs-agentic-ui-automation-devin.
+Do not create branches or child PRs. Plan one final parent PR.
 
 During Plan Mode:
 
@@ -84,14 +83,16 @@ docs/agentic-poc/POC-SPECIFICATION.md.
 Start Managed Child Session 1.
 
 Execute subsequent child sessions sequentially after
-validating the preceding deliverables and PRs.
+validating the preceding commits, deliverables and evidence.
 
 Ensure every child session reads the relevant sections
 of the POC specification and previous implementation
 findings.
 
-Ensure each child session opens its own meaningful PR
-containing its deliverables.
+Use only the existing branch feature/ecs-agentic-ui-automation-devin.
+Allow one writer at a time. Each child pushes phase commits
+and reports its SHAs. Do not create branches or child PRs.
+Open or update one final parent PR for review. Leave it unmerged.
 
 Proceed autonomously within the approved scope.
 Escalate genuine blockers and required permissions.

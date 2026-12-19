@@ -3,7 +3,7 @@
 **Implementation specification for Devin · v1.0 · 19 December 2026**  
 **Initial mode** — Plan only. **First milestone** — Prove that the dashboard can reconcile Jira delivery status with FAST execution evidence for one application and one build.
 
-**Coverage decision.** FAST supplies scenario executions. The approved API inventory supplies the denominator. Reviewed scenario mappings connect the two. See [section 8.4](#coverage-model) for the five CSVs, a worked example and the limits of execution data.
+**Coverage decision.** Devin maintains the endpoint inventory and test mappings in each component’s Jira automation task. The read-only dashboard calculates implementation coverage from reviewed Jira records and retrieves execution evidence from FAST. These are the only two external MVP data sources. See [section 8.4](#coverage-model) for the publishing workflow, schema, examples and acceptance calculations.
 
 **Reading guide.** The parent should read the full specification. Assign implementers sections 4–7 for architecture and integration, sections 8–10 for metrics and service contracts, and sections 11–14 for delivery and verification.
 
@@ -21,7 +21,7 @@ Return one reviewable plan with these items.
 2. **Design.** Show the data flow, module boundaries, schema and keys, API contracts, role checks, metric definitions and expected failure behavior. Explain how to correlate Jira and FAST without double counting.
 3. **Delivery.** Give a dependency-ordered set of small PRs. For each, name the owner session, branch base, file boundaries, deliverable, tests, acceptance criteria and blockers. Show which two tasks could safely overlap.
 4. **Visual review.** List the images actually opened and map each to screens and reusable components. Distinguish screenshot behavior from additions in this specification.
-5. **Validation.** Walk through the worked example in section 9. Identify which outputs can be shown before live access is available.
+5. **Validation.** Walk through the worked examples in sections 8.4 and 9. Identify which outputs can be shown before live access is available.
 6. **Stop for approval.** Present the proposed first implementation task. Wait for explicit approval before implementing the agreed plan.
 
 ### Short Plan Mode command
@@ -29,7 +29,7 @@ Return one reviewable plan with these items.
 Copy this block if the package has been extracted at the target repository root. Adjust the path if the file was placed elsewhere.
 
 ```text
-Read docs/omc-quality-intelligence-spec.md and visually inspect its 10 UI references. Act as parent Devin. Plan a Jira + FAST MVP, contracts, risks, tests and small managed sessions with at most two concurrent children. Report inaccessible inputs. Plan only. Wait for approval before coding or creating sessions.
+Read docs/omc-quality-intelligence-spec.md and inspect its 10 UI images. Plan the Jira + FAST MVP. Use Devin-maintained Jira inventories for coverage and FAST for execution. Validate both worked examples. Propose at most two concurrent children. Wait for approval before coding or launching sessions.
 ```
 
 ## 2. Product decisions and boundaries
@@ -40,23 +40,23 @@ The dashboard should let an automation lead answer three questions in one review
 | --- | --- |
 | OMC has more than 200 repositories, many microservices and external tools. The initial scope contains 75 APIs. | Track applications, repositories, APIs, UI areas and external dependencies independently. The initial estimate is editable. A repository count cannot serve as the API denominator. |
 | Rest Assured tests live in the owning API repositories. Playwright tests live in a separate automation repository. | Preserve these locations. Store links and stable identifiers in the dashboard. A single UI suite may cover several applications. |
-| Jira Cloud tracks delivery and defects. FAST receives feature-file scenario executions for all API components and exposes a REST API. It does not supply coverage. | Start with read-only ingestion. Calculate coverage independently using section 8.4. Reuse existing test reporting. |
+| Devin identifies endpoints in each API repository and documents them in its component Jira automation task. Jira also tracks implementation work. FAST receives the feature scenario executions. | Use the Jira inventory as the endpoint denominator. Derive confirmed implementation from reviewed, merged checks. Use FAST only for execution evidence. |
 | Zephyr Enterprise is a separate platform. A transition to Octane is planned for 2027. | Keep external manual case references independent of the tool. Allow later remapping. Defer native test management connectors until the migration contract is available. |
 | Devin has dev OpenShift/ECS access and no UAT access. SIT access is unconfirmed. | Keep execution authority separate from evidence visibility. Verify dev application reachability independently. Do not assign Devin a UAT execution task. |
 | The team wants customizable metrics, management visibility and Eirene readiness reviews. | Make formulas, scope, freshness, missing evidence, thresholds and drill-down records visible. Eirene criteria require owner confirmation. |
 
 **Proposed baseline.** One monorepo with a modular Spring Boot backend, React and TypeScript frontend, PostgreSQL, Lightspeed CI/CD and OpenShift deployment. Prefer the approved internal starter and build tooling. Confirm whether the delivery platform allows two deployables in one repository. If separate repositories are required, publish the same versioned API contract to both builds.
 
-**Out of scope for the MVP.** Test execution, auto-remediation, ticket updates, credentials for end-user environments, source repository scans, deployment enforcement and replacement of Jira, FAST or test management. Release authority remains with the existing delivery process. Treat the prototype as a visual reference. Its manual data entry and example numbers do not establish production behavior.
+**Out of scope for the MVP.** Dashboard-initiated test execution, auto-remediation, dashboard writes to Jira, credentials for end-user environments, source repository scans, deployment enforcement and replacement of Jira, FAST or test management. Release authority remains with the existing delivery process. Treat the prototype as a visual reference. Its manual data entry and example numbers do not establish production behavior.
 
 ### Milestones
 
 | Milestone | Outcome and exit condition |
 | --- | --- |
-| M0 · Evidence pilot | One synthetic application, one matching Jira task and one FAST run travel through ingestion, persistence, API, overview and evidence drawer. A second import makes no duplicate records. |
-| M1 · Operational MVP | Pilot with permitted source data. Deliver CSV scope and scenario mapping imports, source health, overview, inventory, coverage, backlog, issues, build-specific readiness, a constrained custom metric editor, filters and exports. Complete the launch tests in section 13. A fixture-only demo must remain visibly labelled. |
+| M0 · Evidence pilot | One component task with reviewed endpoint coverage and synthetic FAST attempts travels through ingestion, persistence, API, overview and drill-down. Replaying either source changes no totals. |
+| M1 · Operational MVP | Pilot with permitted source data. Deliver versioned Jira inventories and scenario links, source health, overview, inventory, coverage, backlog, issues, build-specific readiness, a constrained custom metric editor, filters and exports. Complete the launch tests in section 13. A fixture-only demo must remain visibly labelled. |
 | M2 · Planning and scale | Add full traceability editing, reusable templates, strategy decisions, extended bulk imports, snapshot comparison, additional metric families and controlled onboarding across teams. |
-| M3 · Optional integrations | Assess automatic GitHub/OpenAPI inventory refresh, Lightspeed deployment events, Octane, and approved AI productivity data independently. Reuse the same IDs and interface boundaries. |
+| M3 · Optional integrations | Assess optional GitHub change detection, Lightspeed deployment events, Octane, and approved AI productivity data independently. Reuse the same IDs and interface boundaries. |
 
 ## 3. Roles and primary workflows
 
@@ -74,7 +74,7 @@ Roles are proposals for mapping to approved identity groups. Apply application-l
 
 **Build review.** Select an application and immutable build or an approved release manifest. Review local-loop, Dev, SIT and UAT gate rows. Select a failed gate to see required suites, attempts, report timestamps and blockers. A green result on another build must never satisfy this one.
 
-**New service.** Register the application and its owner, associate repositories and scope items, then map Jira selectors and FAST projects/suites. Preview candidate matches and conflicts. Publish an effective-dated mapping after review. Show historical remapping effects before a backfill.
+**New service.** Register the application and its owner, associate repositories and scope items, identify the canonical Jira automation task for each component, then map Jira selectors and FAST projects/suites. Preview candidate matches and conflicts. Publish an effective-dated mapping after review. Show historical remapping effects before a backfill.
 
 **Metric creation.** Select an approved dataset, grouping, scope, time window and calculation. Preview the result with numerator, denominator, excluded records and missing data. Publish a version and place it on a dashboard. Changes must be reviewable and reversible.
 
@@ -82,7 +82,8 @@ Roles are proposals for mapping to approved identity groups. Apply application-l
 
 ```mermaid
 flowchart TD
-    J[Jira Cloud] --> A[Jira adapter]
+    V[Devin repository discovery and test generation] --> J[Jira task and coverage snapshot]
+    J --> A[Jira adapter]
     F[FAST] --> B[FAST adapter]
     A --> C[Normalize and reconcile]
     B --> C
@@ -101,7 +102,7 @@ The API serves local read models. Loading a dashboard must not trigger remote so
 | `backend/` | Java, Spring Boot, Maven wrapper if supported, domain services, adapters, scheduling, REST endpoints and tests. Keep integration-specific DTOs inside each adapter. |
 | `backend/src/main/resources/db/migration/` | Append-only versioned migrations. Use one migration owner for each integration batch. |
 | `frontend/` | React, TypeScript, routing, query state, accessible charts, filters, tables, forms and generated or typed API client. |
-| `contracts/` | Versioned OpenAPI definition, normalized schemas, sanitized fixtures and compatibility tests. |
+| `contracts/` | Versioned dashboard API contract, normalized schemas, sanitized fixtures and compatibility tests. |
 | `deploy/` | Approved container, Helm or equivalent deployment definitions and environment overlays. No secrets. |
 | `docs/` | Architecture decisions, screen references, metric catalog, source mappings, operational runbook and milestone handoffs. |
 
@@ -113,11 +114,11 @@ The [original prompt and screenshot gallery](https://github.com/AykhanGuluzade/j
 
 | Screen | Required behavior |
 | --- | --- |
-| [Overview](./assets/omc-quality-intelligence/automation-overview.jpg) | Show registered repositories, API coverage, UI coverage, unresolved issues, trend, inventory distribution and gates. Add data freshness and a visible scope selector. Each number opens the underlying records. |
+| [Overview](./assets/omc-quality-intelligence/automation-overview.jpg) | Show registered repositories, full and partial endpoint coverage, inventory completeness, UI coverage, unresolved issues, trend, inventory distribution and gates. Add data freshness and a visible scope selector. Each number opens the underlying records. |
 | [Strategy](./assets/omc-quality-intelligence/strategy.jpg) | Group objectives by API, UI, contract, local loop, agentic testing and readiness. Track owner, decision, notes and Jira references. |
 | [Execution backlog](./assets/omc-quality-intelligence/execution-backlog.jpg) | Show Jira delivery states, assignee, priority, due date and links. Add evidence status and filters for blocked or completed-without-evidence items. |
 | [Test inventory](./assets/omc-quality-intelligence/test-inventory.jpg) | Show stable test ID, type, area, source repo, owner, implementation status and latest result. Expand to attempts, duration, build, environment, manual references and report link. |
-| [Coverage](./assets/omc-quality-intelligence/coverage.jpg) | Toggle API and UI. Display covered, uncovered and unregistered scope separately. Drill into linked tests. Clearly distinguish automation adoption from verified endpoint coverage. |
+| [Coverage](./assets/omc-quality-intelligence/coverage.jpg) | Add a component → method and route → required checks → scenario → FAST attempts drill-down. Display fully automated, partial, pending and unknown counts. Show Jira source task, analyzed commit, latest review, gaps by category, generation state, merge evidence, build and execution outcome. Keep UI journeys separate. |
 | [Traceability](./assets/omc-quality-intelligence/traceability.jpg) | Display requirement, manual case, automated checks, execution and linked defect. Expose gaps on every side, including automated-only tests. Support many-to-many links. |
 | [Templates](./assets/omc-quality-intelligence/templates.jpg) | Create a draft from a versioned API, UI, contract, local-loop or release review template. Preserve preconditions, assertions, cleanup and evidence expectations. |
 | [Repositories](./assets/omc-quality-intelligence/repositories.jpg) | Show application, owner, type, source mappings, linked tests and onboarding state. Flag missing mappings and ownership. |
@@ -138,12 +139,14 @@ For each source, collect an approved contract, sanitized sample, supported ident
 
 | Source | Read | Do not infer |
 | --- | --- | --- |
-| Jira Cloud | Configured projects and filters, stable issue IDs, keys, issue type, status/category, assignee or team ID, components, release links, priority, dates and selected custom fields. | A Done issue does not prove automation exists or passed. A Done category may include cancelled work. Define delivered and excluded resolutions per project. |
+| Jira Cloud | Configured projects and filters, stable issue IDs, keys, issue type, status/category, assignee or team ID, components, release links, priority, dates and selected custom fields, coverage pointers, attachment metadata and reviewed per-component snapshots. | A Done issue does not prove automation exists or passed. A Done category may include cancelled work. Define delivered and excluded resolutions per project. |
 | FAST | Discover whether projects, suites, test IDs, run and attempt IDs, build, environment, commit, dates, outcomes, durations, report links and change timestamps are exposed. | A REST API alone does not guarantee test-level data, historical lookup, build identity or incremental sync. Do not invent a URL, path, field, authentication scheme or rate limit. |
 | Managed catalog | Owner, scope, lifecycle, effective mappings, suite expectations, readiness policy and evidence exceptions. | Unmapped records cannot automatically inherit another application's owner or gate result. |
-| Future sources | GitHub for approved inventory and specifications, Lightspeed for deployment identity and timestamps, Octane for case and execution links. | Do not count the same run twice when multiple systems display it. Assign a primary source per fact. |
+| Future sources | GitHub for optional change detection, Lightspeed for deployment identity and timestamps, Octane for case and execution links. | Do not count the same run twice when multiple systems display it. Assign a primary source per fact. |
 
 **Jira proposal.** Use the supported [Jira Cloud issue search API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/) with scoped JQL, a minimal field list and documented pagination. Candidate operation `POST /rest/api/3/search/jql` is read-only search. Verify the tenant route and field IDs. Use a bounded overlap on updated time, deduplicate by issue ID and source revision, and reconcile removals separately. Obtain transition history or snapshot the observed state for historical completion metrics. Do not infer completion time from an unrelated edit.
+
+For each changed inventory task, fetch its designated snapshot using the [Jira Cloud attachment API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-attachments/) with the approved read identity. Respect issue and attachment visibility. Publish a new internal revision only after validation. Handle restricted documents as inaccessible. Never count them as tasks with zero endpoints. Follow section 8.4 for the field fallback.
 
 **FAST proposal.** First prove that the same run can be fetched twice and identified consistently. Establish how retries, partial suites, skipped tests, cancelled runs, all-failed runs, reruns and timestamp corrections appear. Resolve whether results represent an attempt, a test, a suite or an aggregate. Maintain a versioned mapping from original to normalized values. If only aggregate results exist, show source suite totals with the correct grain. Disable unsupported per-test metrics and mark unsupported gates unverified.
 
@@ -164,7 +167,7 @@ Maintain independent source keys and a stable internal application ID. Use an ef
 
 For release reviews, anchor each application to its exact artifact ID or a verified translation from the deployment manifest. Keep branch, commit, build, release and deployment identifiers distinct. A release can contain different builds per service. Require the target environment, suite and build match for each check. Post-deployment gates also require a matching deployment ID or approved deployment window. A timestamp alone cannot identify a build.
 
-A Jira automation delivery item may link to several tests or suites. For the evidence gap metric, require an explicit work item to check association and an expected scope. An unrelated passing test in the same application cannot close the gap. If event-level identity is unavailable, report the correlation as unverified.
+A Jira automation delivery item may link to several tests or suites. For the evidence gap metric, require an explicit work item to check association and an expected scope. An unrelated passing test in the same application cannot close the gap. If event-level identity is unavailable, report the correlation as unverified. A single passing run can satisfy the narrow “some evidence exists” condition for M06. The issue drill-down must still identify every missing expected scenario. Never use M06 as proof of complete coverage.
 
 ## 7. Logical data model
 
@@ -176,6 +179,9 @@ Propose physical DDL, migrations, indexes and realistic cardinalities during pla
 | `scope_version`, `scope_item`, `scope_member` | Immutable published scope, effective date, optional planned total by type, API or UI key, inclusion decision and exclusion reason. A retired area remains in historical scope. |
 | `source_mapping`, `mapping_conflict` | Source instance, external selector, application, repository or suite, validity range, revision, approver and resolution. Reject conflicting active mappings unless an explicit shared mapping defines attribution. |
 | `work_item`, `work_item_revision` | Unique source instance and issue ID. Preserve key, type, mapped delivery state, release, priority, owner, history and optional safe link. |
+| `coverage_snapshot`, `inventory_review` | Unique source instance, issue ID, component and revision. Store schema version, attachment ID or field revision, checksum, commit, effective dates, scope review, validation state and superseded revision. Maintain one approved current revision per scope. |
+| `endpoint`, `required_check`, `exemption` | Key each route by component, API version, HTTP method and route template. Version required behaviors and explicit exclusions. Preserve natural keys across snapshots. |
+| `scenario_revision`, `check_scenario`, `fast_identity` | Component-scoped stable scenario ID, feature path, lifecycle state, review and merge references, reviewed check links and effective-dated FAST project, suite and source identity. Enforce unique active identity within scope. |
 | `manual_case`, `automated_test`, `test_link` | External IDs scoped to their system, stable test key, primary test type, tags, source path, automation state and reviewed links between requirements, cases, tests, scope items and issues. Enforce unique typed pairs. |
 | `suite`, `check_expectation` | Stable suite ID and versioned required checks by application, environment and gate. Distinguish a defined roster from an unknown roster. |
 | `release`, `release_member`, `build`, `deployment` | Application, artifact identity, optional commit, pipeline, deployment ID, environment and deployment time. Unique release membership per application and deployable unit. |
@@ -203,8 +209,8 @@ Index execution lookups by application, environment, build, suite and completion
 | ID | Definition | Interpretation and guardrail |
 | --- | --- | --- |
 | M01 · Delivery | Distinct delivered, applicable Jira automation tasks / distinct in-scope Jira automation tasks. | Exclude cancelled and duplicate work by configured mapping. Show unclassified states. |
-| M02 · API component automation adoption | Distinct in-scope APIs with at least one active automated test linked and reviewed / in-scope API population. | Show a provisional count against the target of 75 until scope and mappings are reconciled. Publish a percentage only for a confirmed scope. See section 8.4. |
-| M03 · UI automation coverage | Same calculation as M02 for UI areas or agreed journeys. | Choose one unit per published scope. Unknown UI total stays N/A until a baseline or complete inventory is declared. |
+| M02 · API component automation adoption | Distinct in-scope API components with at least one confirmed merged check / in-scope API population. | Show a provisional count against the target of 75 until scope and mappings are reconciled. Publish a percentage only for a confirmed scope. See section 8.4. |
+| M03 · UI automation coverage | Distinct UI areas or journeys with a reviewed, merged automated check / all approved units of the same type. | Choose one unit per published scope. Unknown UI total stays N/A until a baseline or complete inventory is declared. |
 | M04 · Execution adoption | Distinct in-scope APIs with an attributable completed execution in the selected window / same API population as M02. | A failed run establishes activity. Shared suite totals require explicit attribution. |
 | M05 · Check pass rate | Latest PASSED / (latest PASSED + latest FAILED) at the declared check grain. | Display skipped, blocked, missing, running, cancelled and unknown counts separately. Never turn a partial 100% into a passing gate. |
 | M06 · Completed without evidence | Count delivered, mapped, evidence-required Jira items with zero qualifying runs for the target build, environment and window after a configured grace period. | Report unlinked, incomplete and stale observations separately. A failed execution is evidence. Show failures in a separate list. |
@@ -214,6 +220,8 @@ Index execution lookups by application, environment, build, suite and completion
 | M10 · Duration | Median and p95 of completed suite durations for the same suite/configuration, with sample count. | Use elapsed suite time. Do not sum parallel test durations. Omit invalid values and disclose count. |
 | M11 · Open issues | Distinct active defects and risks by severity, scope and owner. | Deduplicate linked records and identify release-specific blockers explicitly. |
 | M12 · Readiness | Evaluated state and counts of required checks passed, waived, blocked and unresolved for one manifest. | Use section 9. A weighted score cannot override a failed mandatory check. |
+
+M13–M19 in section 8.4 are also built-in MVP measures. Keep endpoint scope, implementation and execution evidence independent.
 
 For agent-authored tests, collect reviewed provenance, human acceptance and rework only when evidence is available. Never estimate ACU consumption from test counts.
 
@@ -243,70 +251,102 @@ For this example, green starts at 98%, amber spans 90% inclusive to 98% exclusiv
 
 <a id="coverage-model"></a>
 
-### 8.4 Coverage calculation when FAST supplies only executions
+### 8.4 Endpoint coverage from Devin-maintained Jira tasks
 
-**Start with the inventory.** FAST answers which feature-file scenarios ran. It cannot enumerate untested operations or business requirements. The dashboard owns the calculation. Keep the following measures separate on the UI, exports and API. Replace the prototype's generic “API coverage” label with the precise measure selected.
+**Decision.** Use one existing API automation task per component. Devin discovers endpoints in the component repository, documents them in Jira and updates the same task when it generates tests. Jira is the coverage inventory. FAST supplies scenario runs and outcomes. The dashboard reads both sources. It needs neither Swagger nor direct application repository access for MVP coverage.
 
-| Review question | Denominator and source | Numerator and source |
+#### Responsibilities and update sequence
+
+| Step | Actor | Required evidence |
 | --- | --- | --- |
-| Which API components have automation? | Versioned, approved list of in-scope API components, initially the 75-API planning list. | Components with at least one active, reviewed automated scenario from the test inventory. |
-| Which operations have an automated check? | Distinct in-scope operations from the approved API contract or maintained catalog for that version. | Operations targeted by at least one reviewed, implemented check. This is designed operation coverage. |
-| Which mapped operations had a scenario run? | Same operation population. | Operations mapped to a scenario with a qualifying FAST result for the requested build, environment and window. Label as mapped scenario execution. |
-| Which operations were actually exercised? | Same operation population. | Distinct operations with verified request evidence for that run, optionally paired to a specific response assertion. Keep N/A without that evidence. |
-| Which required scenarios have automation? | Reviewed, deduplicated business cases marked automation-eligible from case exports or an approved test matrix. | Distinct eligible cases mapped to active automated scenarios, regardless of their last result. |
-| Which implemented scenarios ran? | Active scenarios selected for that suite and build from a test manifest. | Distinct selected scenarios matched to eligible FAST executions. Report missing, skipped and failed separately. |
-| What passed? | Executed checks with terminal pass or fail, under M05. | Latest passing checks. This percentage is an outcome metric. |
+| 1. Establish scope | Automation lead | Approved component roster with canonical Jira task per component, repository key, expected deployment unit and owner. Include components with no tasks or tests as visible onboarding gaps. |
+| 2. Discover | Repository Devin session | Record repository and analyzed commit. Enumerate effective HTTP methods and public route templates, including class prefixes, inherited controllers, route aliases, conditional and programmatically registered handlers. Include zero-test endpoints. Record approved exclusions and unresolved routes. |
+| 3. Verify the inventory | Independent reviewer or separate validation session followed by owner review | Cross-check the inventory against source or a deterministic route listing for that revision. Reconcile additions, changes and deletions. Approve a versioned list of required behaviors and any exemptions. Confirm the baseline even when the number of tests is zero. |
+| 4. Generate and link | Repository Devin session | Add stable test IDs, feature paths and explicit links to the checks actually asserted. Record new scenarios as GENERATED or IN_REVIEW. Update the Jira table and machine-readable snapshot. Preserve existing test IDs, outcomes owned by FAST and unrelated Jira text. |
+| 5. Confirm merge | Authorized reviewer or approved repository workflow | Record review evidence and merge reference for each active implementation. Recompute statuses, publish the next revision and update the snapshot pointer. A generated PR, a Done task and a FAST pass cannot individually establish a reviewed merge. |
+| 6. Reconcile | Dashboard service | Validate each selected Jira snapshot, recalculate metrics, correlate FAST results at the requested build and environment, and show conflicts, unknowns and source links. The dashboard has no Jira write responsibility. |
 
-**MVP input workflow.** Let an automation lead load controlled CSVs or maintain the equivalent mappings in the application. A first pilot can cover a single service with its reviewed operation list. Show its denominator as service-only. Do not extrapolate that percentage to all 75 APIs. Keep source versions, effective dates and reviewer evidence.
+Run steps 2–5 outside the dashboard project using existing approved permissions. They are a producer contract for repository automation sessions. Do not start discovery across 200+ repositories from the dashboard planning session. Start with one component.
 
-1. Import the in-scope component roster, including services with no test results. Confirm whether the initial 75 entries are components, independently deployed APIs or individual operations. Classify them before computing M02. Distinguish assigned targets from actual counts.
-2. For operation coverage, import an approved operation CSV or extract operations from each service's versioned [OpenAPI description](https://spec.openapis.org/oas/v3.1.1.html). Identify each operation by component, API version, HTTP method and normalized route template. Carry the source spec revision and optional operation ID. Resolve aliases and deprecations explicitly. Exclude health or admin routes only by an approved scope decision. If no complete contract exists, use a reviewed endpoint list or show inventory incomplete.
-3. Inventory executable scenarios independently of FAST. Initially import a reviewed scenario list and case links. Later generate a versioned manifest from `.feature` files at build time using a [Gherkin parser](https://github.com/cucumber/gherkin). Preserve feature path, source revision, tags, logical scenario ID and automation status. Exclude draft, disabled, retired and undefined checks from implemented counts. A feature file alone cannot prove its steps are implemented.
-4. Map each test to one or more operation IDs, UI journeys or case IDs using reviewed tags or a mapping file. A feature may cover many endpoints. Count only intentional test targets. Omit authentication, setup and cleanup calls unless the scenario asserts them as the behavior under test.
-5. Join FAST project, suite and the verified external scenario identifier to the manifest. Confirm which identity fields survive reporting. Prefer a stable existing ID or tag. If FAST omits it, use a reviewed versioned crosswalk with scope and full feature identity. Never assume that a title is unique. Quarantine collisions and show the unmatched count. If no reliable link exists, retain aggregate execution analytics and suppress the joined metric.
-6. Start every coverage query from the approved population and left join the mappings, then the filtered FAST runs. Keep conditions for build, environment and time on the execution side of the join. A filter on only matched executions would erase untested targets. Deduplicate at the chosen target grain before counting. Save metric version, scope, mapping revision and build identity with the result.
+#### Jira task contract
 
-**Minimum pilot.** Start with one API component, one contract version and one feature suite. If the three sources agree, automate inventory refresh in CI by exporting the operation inventory and scenario manifest at the tested revision. Keep a reviewed mapping override for exceptions. This avoids a permanent manual spreadsheet for each repository.
+Keep the table readable for reviewers. Use a structured, versioned JSON attachment as the preferred machine input where enabled. Each update represents the **complete current inventory** for the component. Preserve the earlier versions for historical review. The example files use synthetic IDs. For a standalone copy of this document, open the [coverage examples on GitHub](https://github.com/AykhanGuluzade/java-playwright-copilot/tree/main/prompts/assets/omc-quality-intelligence/coverage).
 
-**Minimal synthetic import example.** Each code block is a separate CSV. The import job supplies source revision, reviewer and effective date. Column names describe the proposed catalog. They make no assumptions about the FAST response.
+- [Example Jira task and producer instructions](./assets/omc-quality-intelligence/coverage/jira-task.md)
+- [Example attachment](./assets/omc-quality-intelligence/coverage/automation-coverage.json) and [JSON Schema](./assets/omc-quality-intelligence/coverage/coverage.schema.json)
+- [Normalized FAST fixture](./assets/omc-quality-intelligence/coverage/fast-normalized.json) for joining scenarios. It illustrates the internal model only. Verify the actual source API before binding it.
 
-```csv
-component_id,application_id,owner,in_scope
-CUSTOMER-API,DEMO,Team-A,true
-```
+Example reviewer table for DEMO-101, revision 3. Use the same data to populate the table, optional Jira roll-up fields and attachment.
 
-```csv
-target_id,component_id,api_version,method,path_template,in_scope
-OP-1,CUSTOMER-API,v1,GET,/customers/{id},true
-OP-2,CUSTOMER-API,v1,POST,/customers,true
-OP-3,CUSTOMER-API,v1,DELETE,/customers/{id},true
-```
+| Method | Route | Required checks with merged tests | Linked scenarios and state | Endpoint status |
+| --- | --- | --- | --- | --- |
+| GET | `/customers/{id}` | 2/2 | SC-01 and SC-02 merged | AUTOMATED |
+| POST | `/customers` | 1/2 | SC-03 merged, SC-04 generated | PARTIAL |
+| DELETE | `/customers/{id}` | 0/1 | None | PENDING |
 
-```csv
-scenario_id,component_id,feature_path,automation_state
-SC-01,CUSTOMER-API,customers/read.feature,ACTIVE
-SC-02,CUSTOMER-API,customers/create.feature,ACTIVE
-```
+**Snapshot selection.** Maintain the authoritative Jira issue ID for each component. Within its dedicated automation section or configured custom fields, store schema version, monotonically increasing revision, selected attachment ID and analyzed commit. The issue key is a human-readable reference. A rename needs a reviewed alias. Store the attachment under a revisioned name such as `automation-coverage-r0003.json`. Resolve the selected ID from that issue's own attachment metadata. Never fetch arbitrary URLs or guess the correct file from upload time.
 
-```csv
-scenario_id,target_id,link_type,review_state
-SC-01,OP-1,ASSERTS,APPROVED
-SC-02,OP-2,ASSERTS,APPROVED
-```
+The publisher re-reads the issue and base revision before updating, uploads the complete attachment, then updates the human summary and revision pointer together. Serialize updates to the same component. Stop on competing edits, leave unrelated fields intact and verify the saved ID and revision. An uploaded but unselected file has no effect. The dashboard should recheck the pointer after download. Deduplicate identical content, reject reuse of one revision with different bytes and prevent old retries from replacing a newer revision.
 
-```csv
-source_project,source_suite,source_scenario_key,scenario_id
-demo,regression,example-read,SC-01
-demo,regression,example-create,SC-02
-```
+**Fallback.** If attachments are unavailable, configure one structured JSON field or a labelled JSON block in the task using the same schema. Parse the appropriate [Jira Cloud document format](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/). If only tabular data exists, support a reviewed deterministic column mapping with one record per endpoint and explicit identifiers. Show available counts as reported until check, review and merge evidence is sufficient. Never infer confirmed coverage from prose, inferred titles or a percentage pasted into Jira. No second inventory spreadsheet is required.
 
-**Expected result.** For this pilot, FAST shows only SC-01 passing on B42 SIT. Component adoption is 1/1. Designed operation coverage is 2/3. Operations with mapped execution are 1/3. Scenario execution is 1/2 when both were expected. Pass rate is 1/1. Verified HTTP operation coverage is N/A without runtime evidence. A new approved operation with no tests changes the operation fractions to 2/4 and 1/4, even if FAST reports no new runs.
+**Validation.** Apply a configured size limit and schema allowlist before ingestion. Check issue, application, component and repository against the approved mapping. Require unique method, version and normalized path within the component. Preserve literal route segments and normalize equivalent path variables through a documented policy. Keep different verbs distinct. Reject duplicate endpoint and scenario keys, broken references, conflicting aliases, duplicate check IDs, exclusion collisions, invalid states and conflicting revisions. Enforce one disposition per category per endpoint, either required checks or an approved exemption. All in-scope endpoints need at least one required check to be assessed. Missing decisions are unknown. Validating a reference string cannot establish review. Require trusted Jira approval evidence for the selected revision, the component inventory and the checks it declares.
 
-A failed scenario may have stopped before sending any request. If actual HTTP coverage becomes a goal, collect a separate, approved summary at the Rest Assured client or test gateway. Record run ID, scenario ID, component, method, route template, outcome and whether an assertion was observed. Exclude payloads, tokens, raw URLs, query strings and customer identifiers. This optional enhancement must not block the MVP.
+A failing validation quarantines that revision for the affected component. Keep the last accepted data visibly stale and alert the owner. Never silently remove a component from the scope. Missing, unreadable, unreviewed or stale inventories receive an explicit reason and cannot produce a fresh green indicator.
 
-**Edge cases.** A [Scenario Outline](https://cucumber.io/docs/gherkin/reference/) can produce multiple executions. Count the logical scenario once for design and retain example rows and retries for run-level analysis. If all examples are mandatory, require all expected rows for completion. Prevent counted duplicates across repository mirrors, retries, overlapping target mappings or aliases. When a mapping inventory is partial, expose confirmed counts, incomplete scope and reasons. A target is uncovered only when the relevant inventory and mapping review are complete. Display “unknown” separately from “no automation”.
+#### How coverage is calculated
 
-**Persistence additions.** Model `operation`, `scenario_manifest`, `scenario_identity`, `scenario_target` and optional `request_evidence`. Use revisioned foreign keys and reviewed typed links. Keep FAST execution identity separate from the durable scenario ID. Store declaration and observation timestamps independently. Preserve a history of mappings on feature rename or contract change.
+The endpoint denominator is every in-scope operation in the approved, versioned Jira inventory, including rows with no tests. Exclude a route only with an approved scope decision. Each check is one required behavior. Decide applicable checks **before** test generation. Categories are positive, negative, authorization, boundary and schema validation. Multiple checks may belong to a single category. Exemptions need a reason and reviewer reference. Do not shrink the required set to match what Devin generated.
+
+For each eligible check, count it once if at least one active, reviewed, merged scenario explicitly asserts it. Fixture and cleanup calls earn no credit. A scenario can verify multiple checks if each link is reviewed. Multiple scenarios linked to one check cannot inflate its weight.
+
+| Endpoint state | Rule |
+| --- | --- |
+| AUTOMATED | All applicable required checks have confirmed implementations. This means complete against the approved checklist only. |
+| PARTIAL | At least one but fewer than all applicable checks have confirmed implementations. |
+| PENDING | The reviewed inventory confirms zero eligible implementations. Generated-only scenarios appear in the pipeline counts. |
+| UNKNOWN | Scope, checklist or implementation evidence is insufficient to classify the endpoint. This state is derived by the dashboard. |
+
+Compute states independently of Jira's declared totals. Report mismatches for correction. Do not promote an endpoint on an unsupported summary. Separate test lifecycle (GENERATED, IN_REVIEW, MERGED, RETIRED) from execution history (observed, outcome, time). A previously passing test can fail later while staying merged. A retired test no longer contributes to current implementation coverage. Preserve historical snapshots.
+
+| Measure | Formula for a complete, approved scope |
+| --- | --- |
+| M13 · Full endpoint coverage | AUTOMATED endpoints / in-scope endpoints. |
+| M14 · Any endpoint automation | (AUTOMATED + PARTIAL) / in-scope endpoints. |
+| M15 · Required check coverage | Confirmed implemented checks / applicable required checks. Filter both sets by category for positive, negative, authorization, boundary or schema coverage. |
+| M16 · Mapped endpoint execution | Distinct endpoints with a verified link to an eligible scenario run / in-scope endpoints for that same build, environment and time window. |
+| M17 · Scenario execution | Distinct expected, merged scenarios with an eligible terminal attempt / all distinct merged scenarios expected in the selected suite and build. |
+| M18 · Generation pipeline | Unique logical scenario IDs by current lifecycle state. Report generated-only, in-review, merged and retired separately. Count each ID once per component, even when several endpoints link to it. |
+| M19 · Inventory completeness | In-scope components with a current, independently reviewed endpoint inventory / all components in the approved roster. List missing or stale component tasks. |
+
+M02 measures components with at least one confirmed check. It does not describe endpoint completeness. A single endpoint may be PARTIAL even when its component is onboarded. M05 measures run outcomes only. For manual case automation and UI journeys, use their own approved populations and reviewed links. Never use an endpoint denominator for UI coverage.
+
+**Unknown scope.** Show an explicitly labelled subtotal for reviewed components, its denominator and the number still unassessed. Suppress the overall percentage when component inventories, required checks or essential evidence for that metric are incomplete. A missing FAST connection suppresses execution claims only. A known inventory with no automated checks is 0%. An empty denominator is N/A. Aggregate by summing distinct eligible counts across components. Never average component percentages.
+
+#### Matching FAST to Jira
+
+1. For each requested component and release, select the reviewed snapshot applicable to the deployed revision. Use an approved build mapping to identify that revision. Do not apply today's test inventory retroactively to an older build. Allow current design coverage to display independently when build mapping is unavailable.
+2. Prefer a stable scenario ID carried through a feature tag or test identifier that FAST actually exposes. Otherwise use a reviewed Jira crosswalk from FAST project, suite and source key to the component-scoped scenario ID. If no reliable match exists, preserve FAST aggregates and flag the join as unknown. A name alone is insufficient.
+3. Start with the approved endpoint list, then left join required checks, linked scenarios and eligible FAST attempts. Filter FAST by application, suite, build, environment and time before joining. Deduplicate overlapping pages and retries. Keep unexecuted targets visible. Count only PASSED or FAILED as executed for these examples. Apply section 8.1 to the latest attempt at the correct grain.
+4. For a Scenario Outline, retain stable example-row identity where available. Count the logical scenario once for design. If multiple rows are mandatory, require evidence of all expected rows for completion and flag partial execution. Distinguish “no run in this build” from “never observed within retained history”.
+5. Report M16 as mapped execution. A failed scenario could stop before reaching an HTTP call. Verified HTTP activity requires separate request evidence and is unavailable in this MVP. No additional agent, gateway or reporter is required.
+
+**Acceptance example.** For the table above, assume B42 SIT is mapped to the reviewed snapshot and the three merged scenarios are expected. FAST contains passes for SC-01 and SC-02 on B42 and a pass for SC-03 only on B41. SC-04 is generated. No check for DELETE is implemented.
+
+| Result | Expected |
+| --- | --- |
+| Component adoption and inventory completeness | Both 1/1 |
+| Full endpoint coverage | 1/3 = 33.33% |
+| Any endpoint automation | 2/3 = 66.67% |
+| Required check coverage | 3/5 = 60%. Schema validation is 0/1. Boundary is N/A. |
+| Mapped endpoint execution | 1/3, because the two applicable runs map to the same GET endpoint |
+| Merged scenario execution | 2/3 |
+| FAST pass rate | 2/2 = 100% |
+| Lifecycle counts | Three merged and one generated-only. No in-review or retired tests. |
+
+After SC-04 is reviewed, merged and included in the next approved snapshot, full coverage becomes 2/3 and check coverage becomes 4/5. B42 history stays unchanged. Adding a new reviewed operation with zero tests then increases the denominator to four. When a route disappears between scans, require an explicit reviewed removal before shrinking scope.
+
+**Refresh and independent review.** Re-run discovery on route-affecting changes and periodically under an agreed owner schedule. Record the analyzed commit, inventory review reference, source time and per-component freshness. With only Jira and FAST, the dashboard cannot independently detect every repository change. Flag an overdue inventory, an unmapped deployed revision or a reported change awaiting rescan. Never present a time-based freshness indicator as proof that all endpoints were discovered.
 
 ## 9. Release evidence and Eirene readiness
 
@@ -331,7 +371,7 @@ Apply this order for a selected release.
 
 ### Worked acceptance example
 
-Use the following synthetic case for the first demonstration. All identifiers and timings are illustrative. Assume a complete, fresh feed after the grace period. All checks below are required and the release manifest maps the application to build B42. The approved API population is three. The scope contains two UI journeys.
+Use the following synthetic case for a separate release demonstration. All identifiers and timings are illustrative. Assume a complete, fresh feed after the grace period. All checks below are required and the release manifest maps the application to build B42. There are three independently reviewed API components. The Automated column indicates reviewed, merged checks. The scope contains two UI journeys.
 
 | Check | Scope item | Jira work | Automated | Target build and environment | Evidence |
 | --- | --- | --- | --- | --- | --- |
@@ -343,7 +383,7 @@ Use the following synthetic case for the first demonstration. All identifiers an
 
 Expected output for B42 SIT with explicit links from each task to its check and no other blockers.
 
-- Delivery is 3/5. API coverage is 2/3. UI coverage is 1/2. API execution adoption is 2/3.
+- Delivery is 3/5. API component adoption is 2/3. UI coverage is 1/2. API execution adoption is 2/3.
 - Latest results show one pass, one failure and three missing checks. Pass rate is 1/2. The repeated C1 record changes no total.
 - T4 alone is completed without current evidence. T2 has failing evidence. The custom metric above is 2/3. Readiness is BLOCKED.
 - If C2 subsequently passes, pass rate becomes 2/2 but readiness remains REVIEW NEEDED. B41 never satisfies B42. Only a complete passing roster can yield READY FOR REVIEW.
@@ -351,19 +391,20 @@ Expected output for B42 SIT with explicit links from each task to its check and 
 
 ## 10. Proposed dashboard API
 
-Use a versioned, same-origin HTTPS API. These are **new dashboard routes**. They are independent of the Jira and FAST upstream routes. Commit the OpenAPI contract and example payloads before parallel UI and backend work. Maintain compatibility within the major version.
+Use a versioned, same-origin HTTPS API. These are **new dashboard routes**. They are independent of the Jira and FAST upstream routes. Commit the dashboard API contract and example payloads before parallel UI and backend work. Maintain compatibility within the major version.
 
 | Route under `/api/v1` | Purpose |
 | --- | --- |
 | `GET /overview`, `GET /trends` | Scoped cards, status distribution, historical points and data freshness. |
 | `GET /applications`, `GET /repositories`, `GET /scope-items` | Discover accessible units, active scope, owners, versions and mapping health. |
 | `GET /tests`, `GET /executions`, `GET /executions/{id}` | Catalog, execution summaries, individual attempts and permitted links. |
-| `GET /coverage`, `GET /coverage/targets` | Select component adoption, designed operations, mapped executions, verified HTTP, case automation or UI journeys. List each target with its linked checks, last evidence, state and gap reason. |
+| `GET /coverage`, `GET /coverage/targets` | Select a measure from M02–M04 or M13–M19. Include coverage state, category, reviewed counts, generation and merge states, execution evidence and unknown reasons. |
+| `GET /components/{id}/inventories`, `GET /components/{id}/inventories/{revision}` | View Jira source, revision history, exclusions, mapping conflicts, age, verification evidence and endpoint differences. |
 | `GET /traceability`, `GET /work-items`, `GET /issues` | Filter incomplete chains, delivery states, defects and risks. |
 | `GET /readiness`, `GET /gates/{id}/evidence` | Evaluate an explicit build or release manifest and return the decision trace. Never silently substitute the most recent passing release. |
 | `GET /metrics`, `POST /metrics/preview`, `POST /metrics`, `POST /metrics/{id}/versions` | Discover approved measures, evaluate drafts with bounded cost, publish or revise typed definitions. |
 | `GET /layouts/me`, `PUT /layouts/me` | Persist personal card ordering, grouping, chart type and filter defaults. |
-| `POST /imports/preview`, `POST /imports/{id}/apply` | Validate imports and present additions, updates, exclusions, reference errors and collisions. Apply the same validated content and catalog version atomically. |
+| `POST /imports/preview`, `POST /imports/{id}/apply` | For approved local configuration only, validate imports and present additions, updates, exclusions, reference errors and collisions. Apply the same validated content and catalog version atomically. Never override Jira coverage snapshots. |
 | `GET /mappings`, `POST /mappings`, `PATCH /mappings/{id}` | Maintain effective-dated source relationships with validation, preview and audit. |
 | `GET /sync/jobs`, `POST /sync/jobs` | View health and enqueue an authorized bounded refresh. Return job ID and 202. |
 | `POST /gates/{id}/exceptions`, `POST /reviews` | Record scoped human decisions, expiry and supporting references only when policy permits. |
@@ -371,7 +412,7 @@ Use a versioned, same-origin HTTPS API. These are **new dashboard routes**. They
 
 Prefer stable IDs, ISO 8601 timestamps with offsets, UTC serialization, cursor pagination with stable tie-breaks, allowlisted sort keys and consistent errors with a safe message, code, field errors and correlation ID. Use optimistic concurrency for configuration and idempotent submissions for jobs and imports. Reject invalid combinations of environment and build. Return a clear reason when a field is unavailable. All links must use approved destinations.
 
-Example for the three-operation pilot.
+Example for the reviewed Jira snapshot DEMO-101 revision 3 in section 8.4. The selected release maps B42 to the same component revision.
 
 ```http
 GET /api/v1/coverage?applicationId=DEMO&measure=mapped_operation_execution&buildId=B42&environment=SIT
@@ -382,6 +423,7 @@ GET /api/v1/coverage?applicationId=DEMO&measure=mapped_operation_execution&build
   "measure": "mapped_operation_execution",
   "scopeVersion": "demo-1",
   "mappingVersion": "map-1",
+  "inventory": {"issueKey": "DEMO-101", "revision": 3, "componentId": "CUSTOMER-API"},
   "applicationId": "DEMO",
   "buildId": "B42",
   "environment": "SIT",
@@ -429,12 +471,12 @@ These are suggested PR boundaries. Split a row further when a single focused ses
 
 | ID · owner | Depends on | Deliverable and exclusive file scope | Exit evidence |
 | --- | --- | --- | --- |
-| P0 · parent | Planning approval | Record architecture, owner decisions, invariants, metric definitions and sanitized example contracts in `docs/` and `contracts/`. | Confirm source capability matrix, screen access and example arithmetic. |
+| P0 · parent | Planning approval | Record architecture, owner decisions, invariants, metric definitions and the coverage snapshot schema and sanitized example contracts in `docs/` and `contracts/`. | Confirm source capability matrix, screen access and example arithmetic. |
 | P1 · foundation | P0 | Set up Spring Boot and React shells, build checks, PostgreSQL migrations, identity boundary and local fixture profile. Single owner of root build files. | Clean checkout builds and runs. Production profile rejects seed data. |
-| P2 · coverage pilot | P1 | Catalog, typed links, reviewed CSV import and service-level coverage in backend catalog and reconciliation packages. | Reproduce section 8.4, including a target with no FAST activity. |
+| P2 · coverage pilot | P1 | Implement snapshot validation, reviewed Jira inventory storage, scenario matching and endpoint calculations using section 8.4 fixtures. | Reconcile M13–M19. Confirm generated-only checks earn no credit. |
 | P3 · UI pilot | P1 | In `frontend/`, build navigation, overview, coverage drill-down and evidence drawer using P0 fixtures. | Confirm keyboard access, mock states and screenshot comparison. May overlap P2. |
 | P4 · FAST | P2 | Implement FAST adapter and fixture contract tests inside its package. Use approved documentation for any live binding. | Replay and corrections are idempotent. Validate scenario identity with a sanitized example or flag the adapter as fixture-only. |
-| P5 · Jira | P2 | Implement Jira adapter and fixture contract tests inside its package. | Demonstrate pagination, mapped delivery states, restricted data and retries. May overlap P4 with stable shared contracts. |
+| P5 · Jira | P2 | Implement Jira search, snapshot selection, attachment read, approved field fallback and issue history within the Jira adapter. | Demonstrate restricted access, duplicate revisions, stale snapshots, missing inventories and summary conflicts. May overlap P4 with stable contracts. |
 | P6 · parent integration | P2–P5 | Integrate the pilot across database, both adapters and UI. Include a minimal build match and evidence check for the worked example. Own shared migrations, endpoint wiring and lockfiles. | Demonstrate matching build, older build, missing case and failed result. Review before expanding. |
 | P7 · analytics | P6 | Metric definitions, versioned publication, daily snapshots, custom preview, filters and evidence lists. | Reconcile numerator, denominator and drill-down. Test stale and zero-data behavior. |
 | P8 · readiness | P7 | Readiness policy, releases and gates, exception history and evaluator tests. | Pass section 9, including failed SIT and unavailable UAT. |
@@ -463,8 +505,8 @@ If a shared contract must change, propose the change to the parent before contin
 
 | ID | Test and acceptance condition |
 | --- | --- |
-| A01 · Scope | Import an approved scope containing an untested component. The denominator includes it. Removing one target requires a reviewed new scope version and preserves history. |
-| A02 · Operation inventory | Run the three-operation example in section 8.4. Prove that a perfect FAST pass rate leaves two operations without mapped execution. An additional unseen operation changes the denominator. |
+| A01 · Scope | Include a component with no task in the roster. M19 reports it missing. The overall endpoint percentage is unavailable. A registered endpoint with an approved empty test mapping remains in the denominator. |
+| A02 · Endpoint inventory | Reproduce section 8.4 from the Jira snapshot and FAST fixture. Verify 1/3 full, 2/3 any, 3/5 required checks, 1/3 mapped execution and 2/2 passes. Add a zero-test endpoint and verify the denominator grows. |
 | A03 · Scenario identity | Repeat a result, rename a feature, reuse a title in another repo and expand a Scenario Outline. No false join or duplicate target is created. Ambiguous rows are reviewable. |
 | A04 · Source ingestion | Simulate pagination, an overlapping window, a crash mid-batch, a rate limit, an invalid record, a corrected outcome and expired access. Resume without losing or duplicating facts. |
 | A05 · Jira evidence | Use section 9. Distinguish completed with a failure, completed without a matching run, still in progress, unmapped and unassessable. |
@@ -475,6 +517,10 @@ If a shared contract must change, propose the change to the parent before contin
 | A10 · UI | Review implemented pages against section 5 on desktop and mobile. Verify focus, filters, deep links, chart alternatives, empty states and controlled errors. |
 | A11 · Operations | Verify a single scheduler lease across two replicas, target latency measurements, migration compatibility, source outage handling and rollback instructions. |
 | A12 · Pilot reconciliation | For one authorized application, reconcile a complete chosen run and one missing case manually with FAST, Jira and the reviewed inventory. Explain every discrepancy. Do not claim live acceptance based on fixtures. |
+| A13 · Revision safety | Replay the selected attachment, upload an unselected draft, replay an older revision, then reuse a revision with altered content. Verify idempotency, rejection, alerts and intact history. Repeat using a structured field. |
+| A14 · Merge and review | Generate SC-04, review it, then record a merge in a new inventory. Only the approved merge changes confirmed coverage. A removed endpoint needs a reviewed scope change. |
+| A15 · Discovery quality | Simulate an omitted route, a summary that overstates coverage and an unapproved category exemption. Require reconciliation, traceability to source and independent approval before accepting the revision. |
+| A16 · Source independence | With FAST unavailable, show valid Jira coverage and flag execution metrics stale. With Jira unavailable, keep FAST outcomes distinct and suppress unsupported current coverage or joined claims. Verify that the dashboard makes no external repository or Swagger calls. |
 
 **Evidence for each PR.** Provide a concise change summary, checks executed, results and links to permitted artifacts. Include screenshot comparisons for UI changes and before/after calculations for metric changes. Report every skipped check and its reason. A successful build alone does not constitute acceptance.
 
@@ -484,11 +530,11 @@ If a shared contract must change, propose the change to the parent before contin
 
 | Priority | Decision and proposed owner | Safe default while pending |
 | --- | --- | --- |
-| Before coverage sign-off | Automation lead and API owners confirm the unit behind 75, supply a versioned roster, identify available OpenAPI files and agree eligible manual cases and UI journeys. | Pilot a reviewed endpoint CSV. Label incomplete populations and withhold unsupported percentages. |
+| Before coverage sign-off | Automation lead and API owners confirm the unit behind 75, the component roster, independent discovery review, route normalization, expected check categories and acceptable merge evidence. | Use the reviewed synthetic Jira task. Withhold unsupported portfolio percentages. |
 | Before live FAST integration | FAST owner provides sanitized scenario payloads with retry, outline and failure examples, identity fields, build/environment semantics, pagination and permitted access. | Use the synthetic manifest and adapter. Suppress unmappable joins. |
-| Before live Jira integration | Jira owner confirms project filters, custom fields, applicable resolutions, source visibility and item-to-test links. | Use fixture work items. Do not infer component ownership from text. |
+| Before live Jira integration | Jira owner confirms project filters, task selector, snapshot pointer, attachment or structured field availability, resolution mapping, visibility and reviewer authority. | Validate fixtures first. The dashboard remains read-only. |
 | Before readiness sign-off | Release lead confirms Eirene criteria, mandatory suites, acceptable freshness, deployment linkage, waiver authority, sign-off record and runner ownership. | Treat all proposed policies as unconfigured until approved. |
 | Before hosting | Platform team confirms repository structure, approved versions, identity integration, database, deployment pipeline, storage, access and retention. | Keep the pilot local with synthetic data. No infrastructure changes. |
 | Later integration | Test management owner confirms migration timeline, ID crosswalk and any mandatory reporting during transition. | Preserve system-qualified case IDs and evidence links. |
 
-**First action for Devin.** Return the planning deliverables in section 1. Prioritize one real question for the owner — which stable identifier can connect a FAST execution to a reviewed feature scenario? The component roster and scenario mapping pilot can proceed with synthetic identifiers after approval.
+**First action for Devin.** Return the planning deliverables in section 1. Prioritize one real question for the owner — which stable identifier can connect a FAST execution to a reviewed feature scenario? The Jira inventory and scenario mapping pilot can proceed with synthetic identifiers after approval.

@@ -1,0 +1,38 @@
+[
+  {
+    "project": "demo",
+    "suite": "regression",
+    "applicationId": "DEMO",
+    "componentId": "CUSTOMER-API",
+    "buildId": "B42",
+    "environment": "SIT",
+    "fastKey": "demo-1",
+    "runId": "run-B42",
+    "attemptId": "attempt-1",
+    "outcome": "PASSED"
+  },
+  {
+    "project": "demo",
+    "suite": "regression",
+    "applicationId": "DEMO",
+    "componentId": "CUSTOMER-API",
+    "buildId": "B42",
+    "environment": "SIT",
+    "fastKey": "demo-2",
+    "runId": "run-B42",
+    "attemptId": "attempt-2",
+    "outcome": "PASSED"
+  },
+  {
+    "project": "demo",
+    "suite": "regression",
+    "applicationId": "DEMO",
+    "componentId": "CUSTOMER-API",
+    "buildId": "B41",
+    "environment": "SIT",
+    "fastKey": "demo-3",
+    "runId": "run-B41",
+    "attemptId": "attempt-3",
+    "outcome": "PASSED"
+  }
+]

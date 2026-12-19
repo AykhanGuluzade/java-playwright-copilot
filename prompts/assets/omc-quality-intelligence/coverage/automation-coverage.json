@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0",
+  "revision": 3,
+  "jiraKey": "DEMO-101",
+  "applicationId": "DEMO",
+  "componentId": "CUSTOMER-API",
+  "repository": "demo-customer-api",
+  "analyzedCommit": "demo-revision-42",
+  "generatedAt": "2026-12-19T12:00:00Z",
+  "inventoryReviewRef": "demo-inventory-review-3",
+  "fastProject": "demo",
+  "fastSuite": "regression",
+  "scenarios": [
+    {
+      "id": "SC-01",
+      "featureFile": "customers/read.feature",
+      "fastKey": "demo-1",
+      "state": "MERGED",
+      "mergeRef": "demo-merge-7",
+      "reviewRef": "demo-review-7"
+    },
+    {
+      "id": "SC-02",
+      "featureFile": "customers/read.feature",
+      "fastKey": "demo-2",
+      "state": "MERGED",
+      "mergeRef": "demo-merge-7",
+      "reviewRef": "demo-review-7"
+    },
+    {
+      "id": "SC-03",
+      "featureFile": "customers/create.feature",
+      "fastKey": "demo-3",
+      "state": "MERGED",
+      "mergeRef": "demo-merge-7",
+      "reviewRef": "demo-review-7"
+    },
+    {
+      "id": "SC-04",
+      "featureFile": "customers/create.feature",
+      "fastKey": "demo-4",
+      "state": "GENERATED"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/customers/{id}",
+      "apiVersion": "v1",
+      "requiredChecks": [
+        {
+          "id": "R1",
+          "category": "positive",
+          "description": "Read an existing record",
+          "scenarioIds": [
+            "SC-01"
+          ]
+        },
+        {
+          "id": "R2",
+          "category": "negative",
+          "description": "Reject an unknown ID",
+          "scenarioIds": [
+            "SC-02"
+          ]
+        }
+      ],
+      "exemptions": [
+        {
+          "category": "authorization",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "boundary",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "schemaValidation",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        }
+      ],
+      "status": "AUTOMATED"
+    },
+    {
+      "method": "POST",
+      "path": "/customers",
+      "apiVersion": "v1",
+      "requiredChecks": [
+        {
+          "id": "R3",
+          "category": "positive",
+          "description": "Create a valid record",
+          "scenarioIds": [
+            "SC-03"
+          ]
+        },
+        {
+          "id": "R4",
+          "category": "schemaValidation",
+          "description": "Reject a malformed record",
+          "scenarioIds": [
+            "SC-04"
+          ]
+        }
+      ],
+      "exemptions": [
+        {
+          "category": "negative",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "authorization",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "boundary",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        }
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "method": "DELETE",
+      "path": "/customers/{id}",
+      "apiVersion": "v1",
+      "requiredChecks": [
+        {
+          "id": "R5",
+          "category": "authorization",
+          "description": "Reject deletion by a read-only role",
+          "scenarioIds": []
+        }
+      ],
+      "exemptions": [
+        {
+          "category": "positive",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "negative",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "boundary",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        },
+        {
+          "category": "schemaValidation",
+          "reason": "Outside the approved pilot checks for this operation",
+          "approvalRef": "demo-policy-1"
+        }
+      ],
+      "status": "PENDING"
+    }
+  ],
+  "exclusions": []
+}

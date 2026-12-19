@@ -1,21 +1,13 @@
 # OMC Quality Intelligence Platform — Devin Plan Mode
 
-Copy only the code block into Devin Plan Mode. The screenshots below are optional design references.
+Copy the block into Devin Plan Mode. Keep the [full spec](./omc-quality-intelligence-spec.md) with its assets. If copied into a target repository, change the path from `prompts/` to `docs/` as appropriate.
 
 ```text
-Plan the architecture and implementation of an OMC Quality Intelligence Platform providing centralized automation visibility across 200+ repositories.
+Read prompts/omc-quality-intelligence-spec.md and inspect the 10 UI references. Plan an OMC dashboard for 200+ repos using Spring Boot, React/TypeScript, PostgreSQL, OpenShift and Lightspeed.
 
-Use Java Spring Boot, React TypeScript, PostgreSQL, OpenShift and Lightspeed CI/CD. Prefer a monorepo with a modular backend.
+MVP sources only: Jira Cloud for Devin-maintained endpoint inventories and reviewed, merged coverage per component, FAST for scenario executions. No Swagger dependency. Validate the examples in sections 8.4 and 9.
 
-Integrate Jira Cloud and FAST REST APIs to collect automation delivery and execution data. Support future GitHub and Octane integrations.
-
-Include configurable dashboards, custom metrics, application mappings, historical trends, API/UI coverage, environment-specific execution analytics and Eirene readiness.
-
-Design for scalability, maintainability and enterprise security. Identify integration dependencies, database schema, API contracts, deployment architecture and open questions.
-
-Break implementation into small, independently executable phases suitable for separate Devin sessions, starting with an MVP.
-
-Produce a detailed technical implementation plan. Do not write implementation code yet. Flag assumptions instead of inventing internal API specifications.
+Plan small PRs and at most two concurrent child sessions. Flag unknowns. Wait for approval before coding or launching sessions.
 ```
 
 ## Dashboard prototype
